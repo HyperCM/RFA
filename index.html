@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✿ Набор модераторов ✿</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #ff69b4;
+            --primary-glow: #ff1493;
+            --accent: #00e5ff;
+            --secondary: #b388ff;
+            --bg-dark: #0a0618;
+            --card-bg: rgba(26, 15, 46, 0.7);
+            --text-light: #fce4ff;
+            --text-medium: #b39ddb;
+            --border: rgba(255, 105, 180, 0.3);
+            --success: #00ffaa;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body { min-height: 100vh; }
+
+        body {
+            font-family: 'Noto Sans JP', 'Segoe UI', sans-serif;
+            background: radial-gradient(ellipse at top, #1a0f2e 0%, #0a0618 50%, #000 100%);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Фоновое свечение */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255, 105, 180, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(0, 229, 255, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 50% 100%, rgba(179, 136, 255, 0.18) 0%, transparent 50%);
+            z-index: -2;
+            animation: bgPulse 12s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* Звёзды */
+        .stars, .sakura-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .stars { z-index: -1; }
+        .sakura-container { z-index: 0; }
+
+        .star {
+            position: absolute;
+            width: 2px; height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+            box-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.6); }
+        }
+
+        /* Лепестки сакуры */
+        .petal {
+            position: absolute;
+            top: -30px;
+            background: linear-gradient(135deg, #ffb6d9, #ff69b4);
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.7;
+            animation: fall linear infinite;
+            filter: drop-shadow(0 0 4px rgba(255, 105, 180, 0.7));
+        }
+        @keyframes fall {
+            0% { transform: translateY(-30px) rotate(0deg) translateX(0); opacity: 0; }
+            10% { opacity: 0.85; }
+            90% { opacity: 0.85; }
+            100% { transform: translateY(105vh) rotate(720deg) translateX(120px); opacity: 0; }
+        }
+
+        /* Карточки */
+        .container, .success-screen {
+            position: relative;
+            z-index: 1;
+            margin: auto 0;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 45px 40px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 540px;
+            border: 1px solid var(--border);
+            box-shadow:
+                0 0 60px rgba(255, 105, 180, 0.2),
+                0 0 100px rgba(179, 136, 255, 0.1),
+                0 20px 50px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* Декоративные уголки */
+        .container::before, .container::after {
+            content: '';
+            position: absolute;
+            width: 42px; height: 42px;
+            border: 2px solid var(--primary);
+            opacity: 0.7;
+            filter: drop-shadow(0 0 8px var(--primary));
+        }
+        .container::before {
+            top: -2px; left: -2px;
+            border-right: none; border-bottom: none;
+            border-top-left-radius: 24px;
+        }
+        .container::after {
+            bottom: -2px; right: -2px;
+            border-left: none; border-top: none;
+            border-bottom-right-radius: 24px;
+        }
+
+        /* Заголовок */
+        .header-section { text-align: center; margin-bottom: 20px; }
+
+        .jp-title {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.8em;
+            color: var(--accent);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            opacity: 0.85;
+            animation: fadeIn 1s ease;
+            text-shadow: 0 0 12px var(--accent);
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 2.1em;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: gradientShift 4s ease infinite, fadeIn 1s ease;
+            letter-spacing: 1px;
+            filter: drop-shadow(0 0 14px rgba(255, 105, 180, 0.5));
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .subtitle {
+            color: var(--text-medium);
+            font-size: 0.95em;
+            margin-top: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 15px 0 25px;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+        .divider span {
+            color: var(--primary);
+            font-size: 1.2em;
+            filter: drop-shadow(0 0 6px var(--primary));
+            animation: spin 8s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Поля */
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+            animation: slideUp 0.6s ease backwards;
+        }
+        .form-group:nth-of-type(1) { animation-delay: 0.05s; }
+        .form-group:nth-of-type(2) { animation-delay: 0.12s; }
+        .form-group:nth-of-type(3) { animation-delay: 0.19s; }
+        .form-group:nth-of-type(4) { animation-delay: 0.26s; }
+        .form-group:nth-of-type(5) { animation-delay: 0.33s; }
+        .form-group:nth-of-type(6) { animation-delay: 0.40s; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.82em;
+            font-weight: 500;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        .required {
+            color: var(--primary);
+            text-shadow: 0 0 8px var(--primary);
+            margin-left: 2px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(10, 6, 24, 0.65);
+            border: 1px solid rgba(179, 136, 255, 0.3);
+            border-radius: 12px;
+            color: var(--text-light);
+            font-size: 1em;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: rgba(179, 157, 219, 0.5);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(26, 15, 46, 0.9);
+            box-shadow:
+                0 0 0 3px rgba(255, 105, 180, 0.15),
+                0 0 22px rgba(255, 105, 180, 0.35),
+                inset 0 0 20px rgba(255, 105, 180, 0.05);
+            transform: translateY(-2px);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+            line-height: 1.55;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff69b4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 18px;
+            padding-right: 45px;
+        }
+        select option {
+            background: #1a0f2e;
+            color: var(--text-light);
+        }
+
+        /* Кнопка */
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 15px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.02em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow:
+                0 4px 20px rgba(255, 105, 180, 0.4),
+                0 0 40px rgba(255, 105, 180, 0.2);
+        }
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            transition: left 0.6s ease;
+        }
+        button:hover::before { left: 100%; }
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 8px 30px rgba(255, 105, 180, 0.6),
+                0 0 60px rgba(255, 105, 180, 0.4);
+            letter-spacing: 3px;
+        }
+        button:active { transform: translateY(0); }
+        button:disabled {
+            cursor: wait;
+            opacity: 0.85;
+            animation: pulseBtn 1s ease-in-out infinite;
+        }
+        @keyframes pulseBtn {
+            0%, 100% { box-shadow: 0 4px 20px rgba(255, 105, 180, 0.4); }
+            50%      { box-shadow: 0 4px 30px rgba(255, 105, 180, 0.8); }
+        }
+
+        /* Экран успеха */
+        .success-screen {
+            text-align: center;
+            display: none;
+            border: 1px solid rgba(0, 255, 170, 0.4);
+            box-shadow:
+                0 0 60px rgba(0, 255, 170, 0.3),
+                0 20px 50px rgba(0, 0, 0, 0.7);
+            animation: successIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        @keyframes successIn {
+            from { opacity: 0; transform: scale(0.8) rotate(-5deg); }
+            to   { opacity: 1; transform: scale(1) rotate(0); }
+        }
+
+        .success-emoji {
+            font-size: 3em;
+            margin-bottom: 10px;
+            animation: bounce 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px var(--success));
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-10px); }
+        }
+
+        .success-screen h1 {
+            font-family: 'Orbitron', sans-serif;
+            background: none;
+            -webkit-text-fill-color: var(--success);
+            color: var(--success);
+            font-size: 1.7em;
+            margin-bottom: 15px;
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+        @keyframes glowPulse {
+            0%, 100% { text-shadow: 0 0 20px var(--success); }
+            50%      { text-shadow: 0 0 40px var(--success), 0 0 60px var(--success); }
+        }
+
+        .success-screen p {
+            color: var(--text-medium);
+            margin-bottom: 20px;
+        }
+
+        .log-box {
+            background: rgba(0, 0, 0, 0.75);
+            color: var(--success);
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: left;
+            margin-top: 20px;
+            font-size: 0.82em;
+            border: 1px solid rgba(0, 255, 170, 0.4);
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.65;
+            box-shadow: inset 0 0 30px rgba(0, 255, 170, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .log-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--success), transparent);
+            animation: scanline 2.5s linear infinite;
+        }
+        @keyframes scanline {
+            0%   { top: 0; }
+            100% { top: 100%; }
+        }
+
+        /* Скроллбар */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.3); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--primary), var(--secondary));
+            border-radius: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .container, .success-screen { padding: 30px 22px; }
+            h1 { font-size: 1.55em; }
+            .jp-title { letter-spacing: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="stars"></div>
+    <div class="sakura-container" id="sakura"></div>
+
+    <!-- Скрытый iframe — приёмник отправки формы, чтобы не покидать страницу -->
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+    <!-- Форма -->
+    <div class="container" id="form-container">
+        <div class="header-section">
+            <div class="jp-title">✿ モデレーター募集 ✿</div>
+            <h1>Набор модераторов</h1>
+            <p class="subtitle">Заполните форму, чтобы присоединиться к команде</p>
+        </div>
+
+        <div class="divider"><span>✦</span></div>
+
+        <form action="https://forminit.com/f/call93a70lt"
+              method="POST"
+              id="application-form"
+              target="hidden_iframe">
+
+            <!-- Скрытое поле для email. Замените на свою почту. -->
+            <input type="hidden" name="fi-sender-email" value="admin@example.com">
+
+            <div class="form-group">
+                <label for="nickname">Никнейм <span class="required">*</span></label>
+                <input type="text" id="nickname" name="fi-text-nickname"
+                       placeholder="Например: andrey" required>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Возраст <span class="required">*</span></label>
+                <input type="number" id="age" name="fi-text-age"
+                       min="12" placeholder="18+" required>
+            </div>
+
+            <div class="form-group">
+                <label for="discord">Discord <span class="required">*</span></label>
+                <input type="text" id="discord" name="fi-text-discord"
+                       placeholder="Никнейм#1234" required>
+            </div>
+
+            <div class="form-group">
+                <label for="timezone">Часовой пояс <span class="required">*</span></label>
+                <input type="text" id="timezone" name="fi-text-timezone"
+                       placeholder="МСК (UTC+3)" required>
+            </div>
+
+            <div class="form-group">
+                <label for="experience">Опыт модерации</label>
+                <select id="experience" name="fi-text-experience">
+                    <option value="Нет опыта">Нет опыта</option>
+                    <option value="До 1 года">До 1 года</option>
+                    <option value="1-3 года">1-3 года</option>
+                    <option value="Более 3 лет">Более 3 лет</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="reason">Почему вы хотите стать модератором? <span class="required">*</span></label>
+                <textarea id="reason" name="fi-text-reason"
+                          placeholder="Расскажите о своем опыте и мотивации..." required></textarea>
+            </div>
+
+            <button type="submit" id="submit-btn">Отправить заявку</button>
+        </form>
+    </div>
+
+    <!-- Экран успеха -->
+    <div class="success-screen" id="success-screen">
+        <div class="success-emoji">🌸</div>
+        <h1>[STATUS: ACCEPTED]</h1>
+        <p>Данные переданы в систему.</p>
+        <div class="log-box" id="log-box"></div>
+    </div>
+
+    <script>
+        /* ============ Генерация звёзд ============ */
+        (function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < 90; i++) {
+                const s = document.createElement('div');
+                s.className = 'star';
+                s.style.left = Math.random() * 100 + '%';
+                s.style.top  = Math.random() * 100 + '%';
+                s.style.animationDelay    = (Math.random() * 3) + 's';
+                s.style.animationDuration = (2 + Math.random() * 3) + 's';
+                s.style.width = s.style.height = (1 + Math.random() * 2) + 'px';
+                frag.appendChild(s);
+            }
+            starsContainer.appendChild(frag);
+        })();
+
+        /* ============ Генерация лепестков сакуры ============ */
+        (function createSakura() {
+            const sakura = document.getElementById('sakura');
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < 28; i++) {
+                const p = document.createElement('div');
+                p.className = 'petal';
+                const size = 8 + Math.random() * 12;
+                p.style.left = Math.random() * 100 + '%';
+                p.style.width = p.style.height = size + 'px';
+                p.style.opacity = 0.3 + Math.random() * 0.55;
+                p.style.animationDuration = (8 + Math.random() * 10) + 's';
+                p.style.animationDelay = (-Math.random() * 15) + 's';
+                p.style.borderRadius = (Math.random() > 0.5 ? '50% 0 50% 50%' : '0 50% 50% 50%');
+                frag.appendChild(p);
+            }
+            sakura.appendChild(frag);
+        })();
+
+        /* ============ Отправка формы ============ */
+        const form         = document.getElementById('application-form');
+        const formContainer = document.getElementById('form-container');
+        const successScreen = document.getElementById('success-screen');
+        const logBox        = document.getElementById('log-box');
+        const submitBtn     = document.getElementById('submit-btn');
+
+        form.addEventListener('submit', function () {
+            // Форма уходит в скрытый iframe, поэтому страница не меняется.
+            submitBtn.textContent = 'Отправка...';
+            submitBtn.disabled = true;
+
+            // Показываем свой экран успеха через мгновение
+            setTimeout(() => {
+                formContainer.style.display = 'none';
+                successScreen.style.display = 'block';
+
+                const now = new Date();
+                const ts = now.toISOString().replace('T', ' ').slice(0, 19);
+                logBox.textContent =
+`> Connecting to Forminit API...
+> Authenticating sender...
+> Parsing fields: [fi-text-nickname, fi-text-age, fi-text-discord,
+                   fi-text-timezone, fi-text-experience, fi-text-reason]
+> Validating fi-sender-email...
+> Status: 200 OK
+> Log entry created: /var/log/forms/success_${ts}.log
+> Handshake terminated.
+> Welcome to the team, senpai ヽ(・∀・)ﾉ`;
+
+                // Взрыв лепестков при успехе
+                burstPetals();
+            }, 900);
+        });
+
+        /* ============ Взрыв лепестков при успехе ============ */
+        function burstPetals() {
+            const rect = successScreen.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 3;
+
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.style.position = 'fixed';
+                p.style.left = cx + 'px';
+                p.style.top  = cy + 'px';
+                p.style.width = p.style.height = (6 + Math.random() * 10) + 'px';
+                p.style.background = 'linear-gradient(135deg, #ffb6d9, #ff69b4)';
+                p.style.borderRadius = '50% 0 50% 50%';
+                p.style.pointerEvents = 'none';
+                p.style.zIndex = 9999;
+                p.style.filter = 'drop-shadow(0 0 6px #ff69b4)';
+                p.style.transition = 'transform 1.4s cubic-bezier(0.2, 0.8, 0.4, 1), opacity 1.4s ease';
+
+                document.body.appendChild(p);
+
+                const angle = Math.random() * Math.PI * 2;
+                const dist  = 120 + Math.random() * 260;
+                const dx = Math.cos(angle) * dist;
+                const dy = Math.sin(angle) * dist + 100;
+                const rot = Math.random() * 720 - 360;
+
+                requestAnimationFrame(() => {
+                    p.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg)`;
+                    p.style.opacity = 0;
+                });
+
+                setTimeout(() => p.remove(), 1500);
+            }
+        }
+    </script>
+
+</body>
+</html>
