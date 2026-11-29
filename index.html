@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RFE.Ум — Полный справочник формул и правил</title>
+<!-- Иконка сайта (Favicon) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23c084fc'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Cpath d='M25 75 L50 50 L75 75 M50 50 L50 85' stroke='%23ffffff' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Cpolygon points='50,25 75,38 50,51 25,38' fill='%23ffffff'/%3E%3Crect x='25' y='38' width='4' height='15' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ═══════════ ТЁМНАЯ НЕОНОВАЯ ТЕМА ═══════════ */
+:root {
+  --bg: #090a0f;
+  --surface: rgba(20, 24, 39, 0.65);
+  --surface-hover: rgba(30, 36, 56, 0.85);
+  --border-soft: rgba(192, 132, 252, 0.15);
+  --border-hover: rgba(192, 132, 252, 0.4);
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #c084fc;
+  --accent-2: #22d3ee;
+  --accent-glow: rgba(192, 132, 252, 0.3);
+  --discord: #5865F2;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 30px var(--accent-glow);
+}
+
+[data-theme="light"] {
+  --bg: #f4f7f6; --surface: rgba(255, 255, 255, 0.65); --surface-hover: rgba(255, 255, 255, 0.9);
+  --border-soft: rgba(14, 165, 233, 0.15); --border-hover: rgba(14, 165, 233, 0.4);
+  --text: #0f172a; --text-muted: #475569;
+  --accent: #0ea5e9; --accent-2: #3b82f6; --accent-glow: rgba(14, 165, 233, 0.3);
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Manrope', sans-serif; background-color: var(--bg); color: var(--text);
+  line-height: 1.6; min-height: 100vh; position: relative; overflow-x: hidden;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+/* Фоновые пятна (Аврора) */
+body::before, body::after {
+  content: ''; position: fixed; border-radius: 50%; filter: blur(120px); z-index: -1; pointer-events: none; opacity: 0.4;
+}
+body::before { top: -10%; left: -10%; width: 60vw; height: 60vw; background: rgba(192, 132, 252, 0.3); animation: floatBg 15s infinite alternate; }
+body::after { bottom: -10%; right: -10%; width: 50vw; height: 50vw; background: rgba(34, 211, 238, 0.2); animation: floatBg 20s infinite alternate-reverse; }
+[data-theme="light"] body::before { background: rgba(56, 189, 248, 0.3); }
+[data-theme="light"] body::after { background: rgba(129, 140, 248, 0.2); }
+@keyframes floatBg { 0% { transform: translate(0, 0); } 100% { transform: translate(50px, 50px); } }
+
+/* Сетка-паутинка на фоне */
+.bg-grid {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.05;
+  background-image: linear-gradient(var(--text) 1px, transparent 1px), linear-gradient(90deg, var(--text) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+}
+
+/* ═══════════ ХЕДЕР ═══════════ */
+.header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  backdrop-filter: blur(20px) saturate(150%);
+  border-bottom: 1px solid var(--border-soft);
+}
+.header-inner { max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; gap: 20px; }
+.logo { font-weight: 800; font-size: 22px; letter-spacing: -0.03em; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: transform 0.3s; }
+.logo:hover { transform: scale(1.02); }
+.logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius: 10px; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-glow); }
+.logo-icon svg { width: 22px; height: 22px; fill: #fff; }
+.logo em { font-style: normal; background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.search-wrap { flex: 1; max-width: 400px; position: relative; }
+.search-wrap input {
+  width: 100%; padding: 12px 16px 12px 42px; border: 1px solid var(--border-soft); border-radius: var(--radius-md);
+  background: var(--surface); backdrop-filter: blur(12px); color: var(--text); font-size: 14px; font-family: inherit; outline: none; transition: all 0.3s;
+}
+.search-wrap input:focus { border-color: var(--accent); background: var(--surface-hover); box-shadow: 0 0 0 4px var(--accent-glow); }
+.search-wrap .icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+.header-actions { margin-left: auto; display: flex; gap: 10px; }
+.icon-btn {
+  width: 44px; height: 44px; border-radius: var(--radius-md); border: 1px solid var(--border-soft);
+  background: var(--surface); color: var(--text); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.25s; backdrop-filter: blur(12px);
+}
+.icon-btn:hover { border-color: var(--accent); background: var(--surface-hover); transform: translateY(-2px); box-shadow: var(--shadow-glow); }
+.btn-discord { width: auto; padding: 0 20px; gap: 8px; font-size: 14px; font-weight: 700; color: #fff; background: var(--discord); border-color: var(--discord); }
+.btn-discord:hover { background: #4752c4; border-color: #4752c4; box-shadow: 0 8px 20px rgba(88, 101, 242, 0.4); }
+
+/* ═══════════ ОСНОВА ═══════════ */
+.container { max-width: 1120px; margin: 0 auto; padding: 40px 24px 100px; }
+.crumbs { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 500; }
+.crumbs a { color: var(--accent); text-decoration: none; cursor: pointer; transition: color 0.2s; }
+.crumbs a:hover { color: var(--accent-2); }
+.crumbs .sep { opacity: 0.4; }
+.crumbs .cur { color: var(--text); }
+
+.hero-home { text-align: center; padding: 20px 0 50px; animation: fadeInUp 0.8s backwards; }
+.hero-home h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 16px; }
+.hero-home h1 em { font-style: normal; background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-home p { color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 16px; font-weight: 500; }
+
+.class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 16px; margin-top: 40px; }
+.class-card {
+  aspect-ratio: 1; background: var(--surface); backdrop-filter: blur(16px); border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); position: relative; overflow: hidden; box-shadow: var(--shadow-sm);
+  animation: fadeInUp 0.6s backwards;
+}
+.class-card:hover { transform: translateY(-6px); border-color: var(--border-hover); box-shadow: var(--shadow-md), var(--shadow-glow); background: var(--surface-hover); }
+.class-card .num { font-size: 42px; font-weight: 800; color: var(--accent); line-height: 1; }
+.class-card .lbl { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 8px; }
+
+.grid-subjects { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 28px; }
+.card-subject {
+  background: var(--surface); backdrop-filter: blur(16px); border: 1px solid var(--border-soft); border-radius: var(--radius-lg);
+  padding: 24px; display: flex; align-items: center; gap: 18px; cursor: pointer; transition: all 0.3s; box-shadow: var(--shadow-sm);
+  animation: fadeInUp 0.6s backwards;
+}
+.card-subject:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: var(--shadow-md), var(--shadow-glow); background: var(--surface-hover); }
+.subject-ico {
+  width: 56px; height: 56px; border-radius: var(--radius-md); background: linear-gradient(135deg, rgba(192,132,252,0.1), rgba(34,211,238,0.1));
+  color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.3s;
+}
+.subject-ico svg { width: 28px; height: 28px; }
+.card-subject:hover .subject-ico { transform: scale(1.1) rotate(-5deg); background: var(--accent); color: #fff; }
+.subject-name { font-weight: 800; font-size: 17px; margin-bottom: 4px; }
+.subject-cnt { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+.formula-list { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+.card-formula {
+  background: var(--surface); backdrop-filter: blur(16px); border: 1px solid var(--border-soft); border-radius: var(--radius-lg);
+  padding: 24px 28px; cursor: pointer; transition: all 0.3s; box-shadow: var(--shadow-sm); animation: fadeInUp 0.6s backwards;
+}
+.card-formula:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: var(--shadow-md), var(--shadow-glow); background: var(--surface-hover); }
+.formula-title { font-weight: 800; font-size: 18px; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+.formula-title::before { content: '✦'; color: var(--accent); font-size: 16px; }
+.formula-preview { color: var(--text-muted); font-size: 15px; overflow-x: auto; }
+
+.detail-header { margin-bottom: 32px; animation: fadeInUp 0.6s backwards; }
+.detail-header h1 { font-size: clamp(28px, 4vw, 38px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 16px; }
+.detail-tags { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; font-weight: 600; }
+.detail-tags span { background: var(--surface); border: 1px solid var(--border-soft); padding: 6px 16px; border-radius: 20px; color: var(--text-muted); backdrop-filter: blur(8px); }
+
+.formula-hero {
+  background: linear-gradient(135deg, rgba(192,132,252,0.1), rgba(34,211,238,0.05));
+  border: 1px solid var(--border-soft); border-radius: var(--radius-lg); padding: 40px 24px; margin-bottom: 32px;
+  text-align: center; position: relative; overflow: hidden; box-shadow: var(--shadow-sm); backdrop-filter: blur(16px); animation: fadeInUp 0.6s 0.1s backwards;
+}
+.formula-hero .label { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 20px; }
+.formula-hero .big-formula { font-size: clamp(24px, 4vw, 40px); position: relative; z-index: 1; }
+.formula-hero .note { margin-top: 20px; font-size: 15px; color: var(--text-muted); max-width: 560px; margin-left: auto; margin-right: auto; font-weight: 500; }
+
+.explain-block {
+  background: var(--surface); backdrop-filter: blur(16px); border: 1px solid var(--border-soft); border-radius: var(--radius-lg);
+  padding: 32px; margin-bottom: 28px; box-shadow: var(--shadow-sm); animation: fadeInUp 0.6s 0.2s backwards;
+}
+.explain-block h2 { font-size: 20px; font-weight: 800; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+.explain-block h2::before { content: '💡'; font-size: 24px; }
+.explain-block p { margin-bottom: 16px; font-size: 16px; line-height: 1.7; }
+.explain-block ul, .explain-block ol { margin: 16px 0 20px 24px; }
+.explain-block li { margin-bottom: 12px; font-size: 15.5px; line-height: 1.7; }
+.explain-block code { font-family: 'SF Mono', monospace; background: rgba(192,132,252,0.15); padding: 4px 10px; border-radius: 8px; font-size: 0.9em; color: var(--accent); font-weight: 700; }
+.explain-block .analogy { background: rgba(192,132,252,0.08); border-left: 4px solid var(--accent); padding: 16px 20px; border-radius: 0 12px 12px 0; margin: 20px 0; font-style: italic; font-size: 15.5px; }
+.explain-block .analogy::before { content: '🎯 Аналогия: '; font-style: normal; font-weight: 800; color: var(--accent); }
+.explain-block .warn { background: rgba(234,179,8,0.1); border-left: 4px solid #eab308; padding: 16px 20px; border-radius: 0 12px 12px 0; margin: 20px 0; font-size: 15.5px; }
+.explain-block .warn::before { content: '⚠️ Важно: '; font-weight: 800; color: #ca8a04; }
+
+.example-card {
+  background: var(--surface); backdrop-filter: blur(16px); border: 1px solid var(--border-soft); border-radius: var(--radius-lg);
+  padding: 28px 32px; margin-bottom: 20px; box-shadow: var(--shadow-sm); animation: fadeInUp 0.6s 0.3s backwards;
+}
+.example-q { font-weight: 800; font-size: 17px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px dashed var(--border-soft); }
+.example-q::before { content: '📝 '; margin-right: 6px; }
+.example-solution { font-size: 15.5px; line-height: 1.8; }
+.example-solution .step { display: flex; gap: 16px; margin-bottom: 16px; align-items: flex-start; }
+.example-solution .step-num { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; margin-top: 2px; box-shadow: 0 4px 10px var(--accent-glow); }
+.example-solution .step-body { flex: 1; }
+.example-solution .step-math { background: rgba(0,0,0,0.3); border-radius: 12px; padding: 16px; margin-top: 10px; overflow-x: auto; font-size: 16px; border: 1px solid var(--border-soft); }
+[data-theme="light"] .example-solution .step-math { background: var(--bg); }
+.example-answer { margin-top: 20px; padding: 16px 24px; background: var(--accent); border-radius: 12px; font-weight: 800; color: #fff; display: inline-block; box-shadow: 0 8px 20px var(--accent-glow); font-size: 16px; }
+
+.empty { text-align: center; padding: 100px 20px; color: var(--text-muted); }
+.empty .ico { font-size: 64px; margin-bottom: 20px; opacity: 0.5; }
+.empty h3 { font-size: 24px; color: var(--text); margin-bottom: 12px; font-weight: 800; }
+
+.footer { text-align: center; padding: 40px 20px; border-top: 1px solid var(--border-soft); color: var(--text-muted); font-size: 14px; margin-top: 60px; font-weight: 500; }
+.footer .discord-big {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; padding: 16px 32px; background: var(--discord); color: #fff;
+  border-radius: var(--radius-md); font-weight: 800; font-size: 15px; text-decoration: none; transition: all 0.3s;
+  box-shadow: 0 8px 24px rgba(88, 101, 242, 0.35); cursor: pointer; border: none; font-family: inherit;
+}
+.footer .discord-big:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(88, 101, 242, 0.5); background: #4752c4; }
+
+.discord-float {
+  position: fixed; bottom: 24px; right: 24px; width: 60px; height: 60px; border-radius: 50%; background: var(--discord); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 28px; text-decoration: none; z-index: 100;
+  box-shadow: 0 8px 28px rgba(88, 101, 242, 0.5); transition: all 0.3s; cursor: pointer; border: none;
+}
+.discord-float:hover { transform: translateY(-4px) scale(1.08); box-shadow: 0 12px 40px rgba(88, 101, 242, 0.7); }
+
+/* Модалка */
+.modal-overlay { position: fixed; inset: 0; background: rgba(5, 8, 15, 0.8); backdrop-filter: blur(8px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; animation: fadeIn 0.25s ease; }
+.modal-overlay.open { display: flex; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: var(--bg); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); max-width: 440px; width: 100%;
+  padding: 36px 32px; box-shadow: 0 24px 80px rgba(0,0,0,0.6); animation: modalIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative; overflow: hidden;
+}
+@keyframes modalIn { from { opacity: 0; transform: translateY(24px) scale(0.96); } to { opacity: 1; transform: none; } }
+.modal-icon { width: 72px; height: 72px; margin: 0 auto 24px; border-radius: 50%; background: var(--discord); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(88, 101, 242, 0.4); }
+.modal-icon svg { width: 38px; height: 30px; fill: #fff; }
+.modal h3 { font-size: 22px; font-weight: 800; text-align: center; margin-bottom: 12px; letter-spacing: -0.02em; }
+.modal p { font-size: 15px; color: var(--text-muted); text-align: center; margin-bottom: 24px; line-height: 1.6; font-weight: 500; }
+.modal-url { background: rgba(88, 101, 242, 0.1); border: 1px dashed var(--discord); border-radius: 12px; padding: 16px; margin-bottom: 24px; font-family: 'SF Mono', monospace; font-size: 14px; color: var(--text); word-break: break-all; text-align: center; font-weight: 700; }
+.modal-actions { display: flex; gap: 12px; }
+.modal-actions button { flex: 1; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.25s; border: none; }
+.btn-cancel { background: transparent; border: 1px solid var(--border-soft); color: var(--text-muted); }
+.btn-cancel:hover { border-color: var(--text); color: var(--text); background: var(--surface); }
+.btn-go { background: var(--discord); color: #fff; box-shadow: 0 6px 20px rgba(88, 101, 242, 0.35); }
+.btn-go:hover { background: #4752c4; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(88, 101, 242, 0.5); }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 640px) {
+  .header-inner { padding: 12px 16px; gap: 12px; } .logo { font-size: 18px; } .search-wrap { max-width: none; } .btn-discord span { display: none; }
+  .container { padding: 24px 16px 80px; } .class-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; } .class-card .num { font-size: 36px; }
+  .card-subject { padding: 16px; } .formula-hero { padding: 30px 20px; } .explain-block, .example-card { padding: 24px 20px; } .modal { padding: 28px 20px; }
+  .discord-float { width: 54px; height: 54px; font-size: 24px; bottom: 18px; right: 18px; }
+}
+</style>
+</head>
+<body data-theme="dark">
+<div class="bg-grid"></div>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo" onclick="App.home()">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></div>
+      RFE<em>.Ум</em>
+    </div>
+    <div class="search-wrap">
+      <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+      <input type="text" id="searchInput" placeholder="Поиск: «дискриминант», «моль», «ЖИ-ШИ»…" autocomplete="off">
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn btn-discord" onclick="App.openDiscordModal()" title="Наш Discord">
+        <svg width="20" height="16" viewBox="0 0 127.14 96.36" fill="currentColor"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>
+        <span>Discord</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" onclick="App.toggleTheme()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container" id="app"></main>
+
+<footer class="footer">
+  <p><b>RFE.Ум</b> — правила, формулы и примеры для 1–11 класса</p>
+  <p style="margin-top:8px;opacity:0.8">Объяснения простым языком. Поймёт каждый.</p>
+  <button class="discord-big" onclick="App.openDiscordModal()">
+    <svg width="24" height="18" viewBox="0 0 127.14 96.36" fill="currentColor"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>
+    Заходи в наш Discord
+  </button>
+</footer>
+
+<button class="discord-float" onclick="App.openDiscordModal()" title="Discord-сервер">
+  <svg width="30" height="24" viewBox="0 0 127.14 96.36" fill="currentColor"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>
+</button>
+
+<div class="modal-overlay" id="discordModal" onclick="App.closeDiscordModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-icon"><svg viewBox="0 0 127.14 96.36"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg></div>
+    <h3>Перейти в Discord?</h3>
+    <p>Откроется наше сообщество в новой вкладке. Там мы поможем с любой темой, объясним ещё проще и ответим на вопросы.</p>
+    <div class="modal-url">discord.gg/SCBDrW28Wr</div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="App.closeDiscordModal()">Отмена</button>
+      <button class="btn-go" onclick="App.goDiscord()">Перейти →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ICONS = {
+  math: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>',
+  russian: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>',
+  english: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>',
+  biology: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>',
+  geography: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>',
+  algebra: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"></path><path d="M6 6l12 12"></path></svg>',
+  geometry: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon><line x1="12" y1="22" x2="12" y2="12"></line><line x1="22" y1="8.5" x2="12" y2="12"></line><line x1="2" y1="8.5" x2="12" y2="12"></line></svg>',
+  physics: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><line x1="21.17" y1="8" x2="12" y2="8"></line><line x1="3.95" y1="6.06" x2="8.54" y2="14"></line><line x1="10.88" y1="21.94" x2="15.46" y2="14"></line></svg>',
+  chemistry: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"></path><path d="M14 9.3V1.99"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path><path d="M5.52 16h12.96"></path></svg>',
+  informatics: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line></svg>',
+  social: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>',
+  history: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>'
+};
+
+const DATA = {
+  1: { subjects: {
+    math: { name:'Математика', icon:'math', items:[
+      { id:'m1-1', title:'Числа от 1 до 10', formula:'1, 2, 3, \\dots, 10', note:'Каждое следующее число на 1 больше.',
+        explain:`<p>Когда считаешь предметы, называй числа по порядку.</p><div class="analogy">Числа — как ступеньки: шаг вверх = +1, шаг вниз = -1.</div>`,
+        examples:[{ q:'Соседи числа 7?', steps:[{text:'7-1=6, 7+1=8',math:'6 \\text{ и } 8'}], answer:'6 и 8' }] },
+      { id:'m1-2', title:'Сложение и вычитание', formula:'a + b = c, \\quad a - b = c', note:'Сложение — собираем, вычитание — забираем.',
+        explain:`<p><b>Сложение (+)</b> — складываем кучки вместе. <b>Вычитание (−)</b> — забираем часть.</p><div class="warn">От перестановки слагаемых сумма не меняется: 3 + 5 = 5 + 3.</div>`,
+        examples:[{ q:'Было 8 шариков, 3 лопнули. Сколько осталось?', steps:[{text:'«Лопнули» — забираем, вычитаем.',math:'8 - 3 = 5'}], answer:'5' }] },
+      { id:'m1-3', title:'Геометрические фигуры', formula:'\\text{Круг, квадрат, треугольник, прямоугольник}', note:'Круг катится, квадрат — нет.',
+        explain:`<ul><li><b>Круг</b> — нет углов.</li><li><b>Квадрат</b> — 4 равные стороны.</li><li><b>Треугольник</b> — 3 стороны и 3 угла.</li></ul>`,
+        examples:[{ q:'Сколько углов у квадрата?', steps:[{text:'У квадрата 4 прямых угла.',math:'4'}], answer:'4' }] },
+      { id:'m1-4', title:'Сравнение чисел', formula:'a > b, \\quad a < b, \\quad a = b', note:'Крокодил всегда ест большее число.',
+        explain:`<div class="analogy">Знак «&gt;» — это пасть крокодила. Он открыт в сторону большего числа.</div>`,
+        examples:[{ q:'Сравни 6 и 9', steps:[{text:'9 правее 6.',math:'6 < 9'}], answer:'6 < 9' }] },
+      { id:'m1-5', title:'Счет десятками', formula:'10, 20, 30, \\dots, 100', note:'10 единиц = 1 десяток.',
+        explain:`<div class="analogy">Считать десятками — как считать пачки печенья, а не каждое печенье по отдельности.</div>`,
+        examples:[{ q:'Сколько будет 3 десятка + 2 десятка?', steps:[{text:'30 + 20.',math:'50'}], answer:'5 десятков (50)' }] }
+    ]},
+    russian: { name:'Русский язык', icon:'russian', items:[
+      { id:'r1-1', title:'ЖИ-ШИ, ЧА-ЩА, ЧУ-ЩУ', formula:'\\text{ЖИ-ШИ} \\to \\text{И}, \\; \\text{ЧА-ЩА} \\to \\text{А}', note:'Запомни как стишок, проверочных слов нет.',
+        explain:`<p>Ж и Ш всегда твёрдые, но пишем И. Ч и Щ мягкие, но пишем А и У.</p>`,
+        examples:[{ q:'Маш__на, ч__йка', steps:[{text:'После Ш пишем И, после Ч пишем А.',math:'\\text{машина, чайка}'}], answer:'машина, чайка' }] },
+      { id:'r1-2', title:'Заглавная буква', formula:'\\text{Имена, Клички, Города, Начало предложения}', note:'Слова "город", "река" — с маленькой.',
+        explain:`<p>С большой буквы пишем первое слово в предложении, имена людей, клички животных и географические названия.</p>`,
+        examples:[{ q:'Исправь: "кот мурзик живет в городе москва"', steps:[{text:'Начало, кличка, город.',math:'\\text{Кот Мурзик живёт в городе Москва.}'}], answer:'Кот Мурзик живёт в городе Москва.' }] },
+      { id:'r1-3', title:'Алфавит', formula:'\\text{33 буквы: 10 гласных, 21 согласная, 2 знака}', note:'Буквы пишем, звуки слышим.',
+        explain:`<p>Алфавит — это все буквы в строгом порядке. Гласные можно петь, согласные — нет.</p>`,
+        examples:[{ q:'Сколько букв в алфавите?', steps:[{text:'Считаем от А до Я.',math:'33'}], answer:'33' }] },
+      { id:'r1-4', title:'Слоги и ударение', formula:'\\text{Ударение падает на гласный звук}', note:'Ударный слог произносится с большей силой.',
+        explain:`<div class="analogy">Ударный слог — как солист в хоре, он звучит громче всех.</div>`,
+        examples:[{ q:'Поставь ударение: "школа"', steps:[{text:'Гласная А звучит сильнее.',math:'шк\\textbf{о}ла'}], answer:'шкОла' }] }
+    ]},
+    world: { name:'Окружающий мир', icon:'biology', items:[
+      { id:'w1-1', title:'Времена года', formula:'\\text{4 сезона: Зима, Весна, Лето, Осень}', note:'В каждом сезоне по 3 месяца.',
+        explain:`<div class="analogy">Год — как пирог, разрезанный на 4 куска. Каждый кусок — время года.</div>`,
+        examples:[{ q:'Назови зимние месяцы.', steps:[{text:'Декабрь, январь, февраль.',math:''}], answer:'Декабрь, январь, февраль' }] },
+      { id:'w1-2', title:'Живая и неживая природа', formula:'\\text{Живое: дышит, растет, питается}', note:'Камень — неживой, кот — живой.',
+        explain:`<p>Объекты живой природы имеют признаки живого: дыхание, питание, рост, размножение.</p>`,
+        examples:[{ q:'Дерево — это живая природа?', steps:[{text:'Оно растет, пьет воду, дышит.',math:'\\text{Да}'}], answer:'Да' }] },
+      { id:'w1-3', title:'Домашние животные', formula:'\\text{Живут рядом с человеком, он о них заботится}', note:'Корова, свинья, курица.',
+        explain:`<p>Люди строят им жилища, кормят, лечат. Животные приносят пользу (молоко, мясо, шерсть).</p>`,
+        examples:[{ q:'Какое животное дает молоко?', steps:[{text:'Домашнее животное с рогами.',math:'\\text{Корова}'}], answer:'Корова' }] }
+    ]}
+  }},
+  2: { subjects: {
+    math: { name:'Математика', icon:'math', items:[
+      { id:'m2-1', title:'Таблица умножения', formula:'a \\times b = \\underbrace{a + a + \\dots}_{b \\text{ раз}}', note:'Умножение — быстрое сложение одинаковых чисел.',
+        explain:`<div class="analogy">Умножение — как купить 3 набора по 5 конфет. Не пересчитываешь каждую — просто знаешь: 5 × 3 = 15.</div><div class="warn">От перестановки множителей результат не меняется: 3 × 5 = 5 × 3.</div>`,
+        examples:[{ q:'6 × 4 = ?', steps:[{text:'6 повторить 4 раза.',math:'6+6+6+6=24'}], answer:'24' }] },
+      { id:'m2-2', title:'Периметр', formula:'P = a + b + c + \\dots', note:'Периметр — сумма всех сторон фигуры.',
+        explain:`<div class="analogy">Периметр — это длина забора вокруг твоего огорода. Складываешь все стороны по очереди.</div>`,
+        examples:[{ q:'Стороны треугольника: 3, 4, 5 см.', steps:[{text:'Складываем все стороны.',math:'P = 3 + 4 + 5 = 12'}], answer:'12 см' }] },
+      { id:'m2-3', title:'Уравнение', formula:'x + a = b \\Rightarrow x = b - a', note:'Икс — неизвестное число.',
+        explain:`<div class="analogy">Найди число, к которому если прибавить 3, получится 8. Это 5.</div>`,
+        examples:[{ q:'x + 5 = 12', steps:[{text:'Вычитаем 5 из 12.',math:'x = 12 - 5 = 7'}], answer:'7' }] },
+      { id:'m2-4', title:'Прямой угол', formula:'90^\\circ', note:'Как угол стола или книги.',
+        explain:`<p>Прямой угол — это четверть полного круга. У квадрата все 4 угла прямые.</p>`,
+        examples:[{ q:'Сколько градусов в прямом угле?', steps:[{text:'Четверть от 360.',math:'360/4 = 90'}], answer:'90°' }] }
+    ]},
+    russian: { name:'Русский язык', icon:'russian', items:[
+      { id:'r2-1', title:'Части речи', formula:'\\text{Сущ. (кто? что?), Глагол (что делать?)}', note:'Задай вопрос к слову — узнаешь часть речи.',
+        explain:`<div class="analogy">Части речи — это профессии слов. Существительное — "предмет", Глагол — "действие".</div>`,
+        examples:[{ q:'Часть речи слова "бежит"?', steps:[{text:'Бежит (что делает?) — действие.',math:'\\text{Глагол}'}], answer:'Глагол' }] },
+      { id:'r2-2', title:'Мягкий знак (Ь)', formula:'\\text{Разделительный Ь перед Е, Ё, Ю, Я, И}', note:'Ь не имеет звука, он только разделяет.',
+        explain:`<p>Разделительный Ь пишется после согласных перед Е, Ё, Ю, Я, И.</p>`,
+        examples:[{ q:'Вороб__и, сем__я', steps:[{text:'После согласной перед И и Я пишем Ь.',math:'\\text{воробьи, семья}'}], answer:'воробьи, семья' }] },
+      { id:'r2-3', title:'Безударная гласная', formula:'\\text{Проверочное слово: под ударение}', note:'Ударение — друг безударной гласной.',
+        explain:`<div class="analogy">Под ударением гласная "кричит", без ударения — "шепчет". Слушай, где кричит, и пиши ту же букву.</div>`,
+        examples:[{ q:'Как проверить "в..да"?', steps:[{text:'Проверочное "вОды".',math:'\\text{вода}'}], answer:'вода' }] },
+      { id:'r2-4', title:'Парные согласные', formula:'\\text{Снег} \\to \\text{Снега}', note:'Проверяем, ставя после согласной гласную.',
+        explain:`<p>Чтобы не ошибиться (снег или снек), измени слово: снегА.</p>`,
+        examples:[{ q:'Как проверить "мороз"?', steps:[{text:'Морозы.',math:'\\text{Мороз}'}], answer:'мороз' }] }
+    ]},
+    english: { name:'Английский', icon:'english', items:[
+      { id:'e2-1', title:'Глагол to be', formula:'I \\, am, \\; He/She/It \\, is, \\; You/We/They \\, are', note:'В английском «я студент» — I am a student.',
+        explain:`<div class="analogy">I — am (один). He/She/It — is (один человек). We/They — are (много).</div>`,
+        examples:[{ q:'She ___ a student.', steps:[{text:'She = она (he/she/it).',math:'\\text{She is a student.}'}], answer:'She is a student.' }] },
+      { id:'e2-2', title:'Множественное число', formula:'\\text{+s, +es (после s, ss, sh, ch, x)}', note:'1 cat -> 2 cats; 1 box -> 2 boxes.',
+        explain:`<p>Чтобы сказать, что предметов много, добавляем окончание -s или -es.</p>`,
+        examples:[{ q:'Множественное от "box"', steps:[{text:'Оканчивается на x, добавляем es.',math:'\\text{boxes}'}], answer:'boxes' }] },
+      { id:'e2-3', title:'This / That / These / Those', formula:'\\text{This (ед.ч) / These (мн.ч) — близко}', note:'That / Those — далеко.',
+        explain:`<div class="analogy">This — "вот это", That — "вон то".</div>`,
+        examples:[{ q:'Переведи: "Эти книги"', steps:[{text:'Книги — мн.ч, близко.',math:'\\text{These books}'}], answer:'These books' }] }
+    ]},
+    world: { name:'Окружающий мир', icon:'biology', items:[
+      { id:'w2-1', title:'Дикие и домашние животные', formula:'\\text{Дикие сами добывают еду, домашние — от человека}', note:'Волк — дикий, корова — домашняя.',
+        explain:`<div class="analogy">Домашние животные "работают" на человека (дают молоко, охраняют дом), а дикие живут сами по себе.</div>`,
+        examples:[{ q:'Кошка — дикая или домашняя?', steps:[{text:'Живет с человеком.',math:'\\text{Домашняя}'}], answer:'Домашняя' }] },
+      { id:'w2-2', title:'Круговорот воды в природе', formula:'\\text{Испарение} \\to \\text{Облака} \\to \\text{Дождь/Снег}', note:'Вода не исчезает, она путешествует.',
+        explain:`<p>Солнце нагревает воду, она испаряется, превращается в облака, а потом выпадает дождем.</p>`,
+        examples:[{ q:'Откуда берется дождь?', steps:[{text:'Из облаков, которые набрали воду.',math:'\\text{Из облаков}'}], answer:'Из облаков' }] }
+    ]}
+  }},
+  3: { subjects: {
+    math: { name:'Математика', icon:'math', items:[
+      { id:'m3-1', title:'Площадь прямоугольника', formula:'S = a \\cdot b', note:'Площадь = длина × ширина.',
+        explain:`<div class="analogy">Площадь — количество травы, которую нужно скосить внутри забора (периметра).</div>`,
+        examples:[{ q:'Длина 6 см, ширина 4 см.', steps:[{text:'S = 6 · 4.',math:'S = 24 \\text{ см}^2'}], answer:'24 см²' }] },
+      { id:'m3-2', title:'Деление с остатком', formula:'a = b \\cdot q + r', note:'Остаток всегда меньше делителя!',
+        explain:`<div class="analogy">7 конфет на 3 друзей: каждому по 2, и 1 конфета осталась "в остатке".</div>`,
+        examples:[{ q:'17 : 5', steps:[{text:'5 помещается в 17 три раза (5×3=15).',math:'17 - 15 = 2'}], answer:'3 (остаток 2)' }] },
+      { id:'m3-3', title:'Компоненты действий', formula:'a + b = c \\quad (a, b - слагаемые, c - сумма)', note:'Учи названия компонентов.',
+        explain:`<p>При вычитании: a - b = c (a - уменьшаемое, b - вычитаемое, c - разность).</p>`,
+        examples:[{ q:'Как называется 8 в "8 - 3 = 5"?', steps:[{text:'То, из чего вычитают.',math:'\\text{Уменьшаемое}'}], answer:'Уменьшаемое' }] },
+      { id:'m3-4', title:'Перевод единиц', formula:'1 \\text{ м} = 100 \\text{ см}, \\quad 1 \\text{ ч} = 60 \\text{ мин}', note:'Важно знать таблицу мер.',
+        explain:`<div class="analogy">Метр — это как 100 маленьких шагов-сантиметров.</div>`,
+        examples:[{ q:'3 м = __ см', steps:[{text:'В 1 м 100 см.',math:'3 \\cdot 100 = 300'}], answer:'300 см' }] },
+      { id:'m3-5', title:'Умножение на 0 и 1', formula:'a \\cdot 0 = 0, \\quad a \\cdot 1 = a', note:'На 0 умножать нельзя, а делить на 0 нельзя вообще!',
+        explain:`<p>Умножение на 1 не меняет число. Умножение на 0 обнуляет всё.</p>`,
+        examples:[{ q:'5 · 0', steps:[{text:'Любое число на 0 = 0.',math:'0'}], answer:'0' }] }
+    ]},
+    russian: { name:'Русский язык', icon:'russian', items:[
+      { id:'r3-1', title:'Падежи', formula:'\\text{И.п., Р.п., Д.п., В.п., Т.п., П.п.}', note:'6 падежей. Определяй по вопросу и предлогу.',
+        explain:`<div class="analogy">Падеж — это "роль" слова в предложении. Кто главный? (И.п.). Кого нет? (Р.п.).</div>`,
+        examples:[{ q:'Рад (чему?) солнцу.', steps:[{text:'Вопрос "чему?" = Дательный.',math:'\\text{Д.п.}'}], answer:'Дательный падеж' }] },
+      { id:'r3-2', title:'Корень слова', formula:'\\sqrt{\\text{Корень}}', note:'Общая часть родственных слов.',
+        explain:`<div class="analogy">Корень — "сердце" слова, его главный смысл.</div>`,
+        examples:[{ q:'Корень слов: лес, лесной, лесник', steps:[{text:'Общая часть.',math:'\\sqrt{\\text{лес}}'}], answer:'лес' }] },
+      { id:'r3-3', title:'Состав слова', formula:'\\text{Приставка} + \\sqrt{\\text{Корень}} + \\text{Суффикс} + \\text{Окончание}', note:'Разбери слово по частям.',
+        explain:`<p>Приставка (перед корнем), суффикс (после), окончание (меняется).</p>`,
+        examples:[{ q:'Разбери "поездка"', steps:[{text:'по- (прист.), -езд- (корень), -к- (суф.), -а (оконч.).',math:'\\text{по-езд-к-а}'}], answer:'по/езд/к/а' }] },
+      { id:'r3-4', title:'Непроизносимые согласные', formula:'\\text{Солнце (солнышко), Сердце (сердечко)}', note:'Если звук не слышится, но есть в проверочном слове — пишем.',
+        explain:`<div class="analogy">Буква "прячется", но если ты её найдёшь в проверочном слове — оставляй её.</div>`,
+        examples:[{ q:'Как проверить "звез..ный"?', steps:[{text:'ЗвезДа.',math:'\\text{звездный}'}], answer:'звездный' }] }
+    ]},
+    world: { name:'Окружающий мир', icon:'biology', items:[
+      { id:'w3-1', title:'Организм человека', formula:'\\text{Органы чувств: глаза, уши, нос, язык, кожа}', note:'5 органов чувств.',
+        explain:`<div class="analogy">Глаза — телевизор, уши — микрофон, нос — датчик запахов.</div>`,
+        examples:[{ q:'Орган слуха?', steps:[{text:'Слушаем ушами.',math:'\\text{Уши}'}], answer:'Уши' }] },
+      { id:'w3-2', title:'Почва', formula:'\\text{Верхний плодородный слой земли}', note:'Главное свойство почвы — плодородие.',
+        explain:`<p>Почва состоит из песка, глины, воды, воздуха и перегноя (остатков растений и животных).</p>`,
+        examples:[{ q:'Что делает почву плодородной?', steps:[{text:'Остатки живых организмов.',math:'\\text{Перегной}'}], answer:'Перегной' }] }
+    ]}
+  }},
+  4: { subjects: {
+    math: { name:'Математика', icon:'math', items:[
+      { id:'m4-1', title:'Скорость, время, расстояние', formula:'S = v \\cdot t, \\quad v = \\frac{S}{t}', note:'Треугольник-подсказка: S сверху, v и t снизу.',
+        explain:`<div class="analogy">Закрой пальцем то, что ищешь. Ищешь S (верх)? Умножь нижние (v·t).</div>`,
+        examples:[{ q:'Ехал 3 ч со скоростью 60 км/ч. Найти S.', steps:[{text:'S = v · t.',math:'S = 60 \\cdot 3 = 180'}], answer:'180 км' }] },
+      { id:'m4-2', title:'Дроби', formula:'\\frac{a}{b} \\text{ - a частей из b}', note:'Знаменатель - на сколько частей разделили.',
+        explain:`<div class="analogy">Дробь — это кусок пиццы. Снизу написано, на сколько кусков разрезали, а сверху — сколько ты взял.</div>`,
+        examples:[{ q:'Пиццу разрезали на 8 частей, съели 3.', steps:[{text:'Съели 3 из 8.',math:'\\frac{3}{8}'}], answer:'3/8' }] },
+      { id:'m4-3', title:'Действия с многозначными числами', formula:'\\text{Сложение, вычитание, умножение, деление в столбик}', note:'Записывай разряды друг под другом.',
+        explain:`<p>Важно выравнивать числа по правому краю (единицы под единицами, десятки под десятками).</p>`,
+        examples:[{ q:'Как записать 340 + 25?', steps:[{text:'Единицы под единицами.',math:'340 + 25 = 365'}], answer:'365' }] },
+      { id:'m4-4', title:'Среднее арифметическое', formula:'\\text{Сумма всех чисел} / \\text{Количество чисел}', note:'Например, средняя оценка.',
+        explain:`<div class="analogy">У тебя 3, 4, 5. Складываем (12) и делим на 3 = 4. Вот твоя средняя.</div>`,
+        examples:[{ q:'Среднее от 2, 4, 6', steps:[{text:'(2+4+6)/3',math:'12/3 = 4'}], answer:'4' }] }
+    ]},
+    russian: { name:'Русский язык', icon:'russian', items:[
+      { id:'r4-1', title:'Спряжение глаголов', formula:'\\text{1 спр.: -ешь, -ет} \\quad \\text{2 спр.: -ишь, -ит}', note:'2 спряжение — это глаголы на -ить (и 11 исключений).',
+        explain:`<div class="analogy">Если слово в начальной форме оканчивается на <b>-ить</b> — 2 спряжение (пишем -и-). Все остальные — 1 спряжение (пишем -е-).</div>`,
+        examples:[{ q:'Окончание "клеить"?', steps:[{text:'На -ить → 2 спр.',math:'\\text{клеи} \\textbf{\\text{и}} \\text{шь}'}], answer:'клеишь' }] },
+      { id:'r4-2', title:'Склонение существительных', formula:'\\text{1 скл: -а, -я (мама)} \\quad \\text{2 скл: ∅, -о, -е (конь, окно)}', note:'3 склонение — женский род с Ь на конце (мышь, ночь).',
+        explain:`<p>Чтобы определить склонение, поставь слово в начальную форму (И.п. ед.ч.).</p>`,
+        examples:[{ q:'Склонение слова "конь"?', steps:[{text:'Мужской род, нулевое окончание.',math:'\\text{2 склонение}'}], answer:'2 склонение' }] },
+      { id:'r4-3', title:'Однородные члены', formula:'\\text{Отвечают на один вопрос и относятся к одному слову}', note:'Между ними ставится запятая.',
+        explain:`<p>Однородные члены перечисляют что-то: "красный, синий, зеленый".</p>`,
+        examples:[{ q:'Нужна ли запятая: "Купили яблоки груши и бананы"?', steps:[{text:'Перечисление.',math:'\\text{Купили яблоки, груши и бананы.}'}], answer:'Да' }] },
+      { id:'r4-4', title:'Наречие', formula:'\\text{Как? Когда? Где? Куда?}', note:'Неизменяемая часть речи.',
+        explain:`<p>Наречия не склоняются и не спрягаются. Отвечают на вопросы образа действия, времени, места.</p>`,
+        examples:[{ q:'Часть речи "быстро"?', steps:[{text:'Как?',math:'\\text{Наречие}'}], answer:'Наречие' }] }
+    ]},
+    world: { name:'Окружающий мир', icon:'history', items:[
+      { id:'w4-1', title:'Древняя Русь', formula:'\\text{Крещение Руси - 988 год}', note:'Князь Владимир.',
+        explain:`<p>В 988 году князь Владимир принял христианство, и Русь стала христианской.</p>`,
+        examples:[{ q:'В каком году крестили Русь?', steps:[{text:'При Владимире.',math:'988'}], answer:'988' }] },
+      { id:'w4-2', title:'Планеты Солнечной системы', formula:'\\text{Меркурий, Венера, Земля, Марс, Юпитер, Сатурн, Уран, Нептун}', note:'8 планет.',
+        explain:`<div class="analogy">Запомни фразу: "Мы Все Знаем, Мама Юли Села Утром На Пижаму" (первые буквы планет).</div>`,
+        examples:[{ q:'Самая большая планета?', steps:[{text:'Газовый гигант.',math:'\\text{Юпитер}'}], answer:'Юпитер' }] }
+    ]}
+  }},
+  5: { subjects: {
+    math: { name:'Математика', icon:'math', items:[
+      { id:'m5-1', title:'Обыкновенные дроби', formula:'\\frac{a}{b} + \\frac{c}{b} = \\frac{a+c}{b}', note:'Если знаменатели (низ) одинаковые, складываем только числители (верх)!',
+        explain:`<div class="analogy">Складывать можно только куски пиццы одинакового размера! Если разрезы разные — сначала приведи к общему знаменателю.</div>`,
+        examples:[{ q:'2/7 + 3/7', steps:[{text:'Низ одинаковый. Складываем только верх.',math:'\\frac{2+3}{7} = \\frac{5}{7}'}], answer:'5/7' }] },
+      { id:'m5-2', title:'Десятичные дроби', formula:'0,1 = \\frac{1}{10}, \\quad 0,01 = \\frac{1}{100}', note:'Запятая отделяет целую часть от дробной.',
+        explain:`<p>При сложении/вычитании пиши дроби друг под другом так, чтобы запятая была строго под запятой.</p>`,
+        examples:[{ q:'2,5 + 1,3', steps:[{text:'Запятая под запятой.',math:'2,5 + 1,3 = 3,8'}], answer:'3,8' }] },
+      { id:'m5-3', title:'Уравнения', formula:'ax + b = c', note:'Найди неизвестное.',
+        explain:`<div class="analogy">Уравнение — как весы. Что делаешь с одной стороной, делай и с другой.</div>`,
+        examples:[{ q:'3x - 5 = 10', steps:[{text:'Переносим -5.',math:'3x = 15'},{text:'Делим на 3.',math:'x = 5'}], answer:'x = 5' }] },
+      { id:'m5-4', title:'Проценты', formula:'1\\% = \\frac{1}{100}', note:'Процент — сотая часть.',
+        explain:`<div class="analogy">Процент — это копейка от рубля.</div>`,
+        examples:[{ q:'10% от 500', steps:[{text:'1% = 5. Умножаем на 10.',math:'50'}], answer:'50' }] },
+      { id:'m5-5', title:'Умножение дробей', formula:'\\frac{a}{b} \\cdot \\frac{c}{d} = \\frac{a \\cdot c}{b \\cdot d}', note:'Умножаем верх на верх, низ на низ.',
+        explain:`<p>При умножении не нужно приводить к общему знаменателю! Просто перемножаем числители и знаменатели.</p>`,
+        examples:[{ q:'2/3 · 4/5', steps:[{text:'2·4 и 3·5',math:'\\frac{8}{15}'}], answer:'8/15' }] }
+    ]},
+    russian: { name:'Русский язык', icon:'russian', items:[
+      { id:'r5-1', title:'Главные члены предложения', formula:'\\text{Подлежащее (кто?) + Сказуемое (что делает?)}', note:'Грамматическая основа — сердце предложения.',
+        explain:`<div class="analogy">Подлежащее — "актер", Сказуемое — его "действие" на сцене.</div>`,
+        examples:[{ q:'Основа: "Яркое солнце светит".', steps:[{text:'Кто? Солнце. Что делает? Светит.',math:''}], answer:'солнце светит' }] },
+      { id:'r5-2', title:'Правописание приставок', formula:'\\text{Приставки на З/С: раз-/рас-, без-/бес-}', note:'З перед звонкой, С перед глухой.',
+        explain:`<p>Смотрим на первую букву корня. Если она глухая (п, т, к, с, ф, ш), пишем С.</p>`,
+        examples:[{ q:'Ра..писать', steps:[{text:'Корень на глухую П.',math:'\\text{Расписать}'}], answer:'Расписать' }] },
+      { id:'r5-3', title:'Морфология', formula:'\\text{Сущ., Прил., Глагол, Местоимение и т.д.}', note:'Раздел о частях речи.',
+        explain:`<p>Имя прилагательное отвечает на вопросы какой? какая? какое? и обозначает признак предмета.</p>`,
+        examples:[{ q:'Часть речи "зеленый"?', steps:[{text:'Какой?',math:'\\text{Прилагательное}'}], answer:'Прилагательное' }] },
+      { id:'r5-4', title:'Прямая речь', formula:'А: «П». \\quad «П», - а.', note:'Слова автора и прямая речь в кавычках.',
+        explain:`<p>Прямая речь всегда заключается в кавычки. После слов автора ставится двоеточие.</p>`,
+        examples:[{ q:'Оформи: Мама сказала иди домой', steps:[{text:'Слова автора + прямая речь.',math:'\\text{Мама сказала: «Иди домой».}'}], answer:'Мама сказала: «Иди домой».' }] }
+    ]},
+    biology: { name:'Биология', icon:'biology', items:[
+      { id:'b5-1', title:'Строение клетки', formula:'\\text{Оболочка} + \\text{Ядро} + \\text{Цитоплазма}', note:'Клетка — элементарная единица живого.',
+        explain:`<div class="analogy">Клетка — как завод: Оболочка = стена, Ядро = директор, Цитоплазма = цех.</div>`,
+        examples:[{ q:'Что есть только у растительной клетки?', steps:[{text:'Уникальные части растений.',math:''}], answer:'Хлоропласты, вакуоль, клеточная стенка' }] },
+      { id:'b5-2', title:'Органы растений', formula:'\\text{Корень, Побег (стебель, листья, почки), Цветок, Плод}', note:'Вегетативные и генеративные органы.',
+        explain:`<p>Корень всасывает воду, листья ловят свет, цветок нужен для размножения.</p>`,
+        examples:[{ q:'Какой орган ловит свет?', steps:[{text:'В нем есть хлорофилл.',math:'\\text{Лист}'}], answer:'Лист' }] },
+      { id:'b5-3', title:'Бактерии', formula:'\\text{Одноклеточные, без ядра}', note:'Самые древние организмы на Земле.',
+        explain:`<div class="analogy">Бактерии — крошечные невидимые работяги. Одни вредные (болезни), другие полезные (кефир, йогурт).</div>`,
+        examples:[{ q:'Есть ли у бактерий ядро?', steps:[{text:'Они доядерные.',math:'\\text{Нет}'}], answer:'Нет' }] }
+    ]},
+    history: { name:'История', icon:'history', items:[
+      { id:'h5-1', title:'Древний Египет', formula:'\\text{Река Нил, Фараон, Иероглифы}', note:'Пирамиды — гробницы фараонов.',
+        explain:`<p>Египет возник на берегах Нила. Разливы реки давали плодородную землю.</p>`,
+        examples:[{ q:'Правитель Египта?', steps:[{text:'Его называли царем богов.',math:'\\text{Фараон}'}], answer:'Фараон' }] },
+      { id:'h5-2', title:'Древняя Греция', formula:'\\text{Город-государство (Полис), Олимпийские игры}', note:'Афины и Спарта.',
+        explain:`<p>Греция — родина демократии и Олимпийских игр. Жители называли себя эллинами.</p>`,
+        examples:[{ q:'Где проходили первые Олимпийские игры?', steps:[{text:'В Древней Греции.',math:'\\text{Олимпия}'}], answer:'Олимпия' }] }
+    ]}
+  }},
+  6: { subjects: {
+    math: { name:'Математика', icon:'math', items:[
+      { id:'m6-1', title:'Пропорции', formula:'\\frac{a}{b} = \\frac{c}{d} \\Rightarrow a \\cdot d = b \\cdot c', note:'Правило креста: умножаем накрест!',
+        explain:`<p>Чтобы найти неизвестное, умножь известные числа по диагонали и раздели на число <b>напротив</b> икса.</p>`,
+        examples:[{ q:'3/4 = x/12', steps:[{text:'Икс напротив 4. Умножаем 3 на 12.',math:'4x = 36 \\Rightarrow x = 9'}], answer:'9' }] },
+      { id:'m6-2', title:'Проценты', formula:'1\\% = \\frac{1}{100} = 0{,}01', note:'Процент — это сотая часть числа.',
+        explain:`<div class="analogy">1% — просто "отбросить два нуля" (сдвинуть запятую на 2 знака влево).</div>`,
+        examples:[{ q:'20% от 300', steps:[{text:'1% = 3. Умножаем на 20.',math:'3 \\cdot 20 = 60'}], answer:'60' }] },
+      { id:'m6-3', title:'Положительные и отрицательные числа', formula:'a + (-b) = a - b, \\quad (-a) \\cdot (-b) = a \\cdot b', note:'Минус на минус дает плюс!',
+        explain:`<div class="analogy">Долг (-) + долг (-) = большой долг (-). "Отменить долг" (- на -) = это хорошо (+).</div>`,
+        examples:[{ q:'-5 + 8', steps:[{text:'Разные знаки. 8 - 5, знак большего.',math:'3'}], answer:'3' }] },
+      { id:'m6-4', title:'Координатная плоскость', formula:'M(x; y)', note:'x - ось абсцисс (горизонталь), y - ось ординат (вертикаль).',
+        explain:`<div class="analogy">Как в игре "Морской бой": сначала называешь букву (x), потом цифру (y).</div>`,
+        examples:[{ q:'Где точка A(3; -2)?', steps:[{text:'Вправо 3, вниз 2.',math:'\\text{IV четверть}'}], answer:'IV четверть' }] },
+      { id:'m6-5', title:'Признаки делимости', formula:'\\text{На 2 (четное), На 3 (сумма цифр : 3), На 5 (оканчивается на 0 или 5)}', note:'Помогает быстро сокращать дроби.',
+        explain:`<p>Если сумма цифр числа делится на 3, то и само число делится на 3. Например, 123 (1+2+3=6).</p>`,
+        examples:[{ q:'Делится ли 135 на 3?', steps:[{text:'1+3+5=9. 9 делится на 3.',math:'\\text{Да}'}], answer:'Да' }] }
+    ]},
+    geography: { name:'География', icon:'geography', items:[
+      { id:'g6-1', title:'Масштаб карты', formula:'1:10000 \\to 1 \\text{ см} = 100 \\text{ м}', note:'Припиши два нуля к числу масштаба — получишь метры.',
+        explain:`<div class="analogy">1:50000 → 500 м в 1 см. Просто убери два нуля, чтобы перевести см в метры.</div>`,
+        examples:[{ q:'Масштаб 1:20000, на карте 3 см.', steps:[{text:'1 см = 200 м.',math:'3 \\cdot 200 = 600'}], answer:'600 метров' }] },
+      { id:'g6-2', title:'Оболочки Земли', formula:'\\text{Литосфера, Гидросфера, Атмосфера, Биосфера}', note:'4 оболочки.',
+        explain:`<p>Литосфера (камни), Гидросфера (вода), Атмосфера (воздух), Биосфера (жизнь).</p>`,
+        examples:[{ q:'В какой оболочке мы живем?', steps:[{text:'На поверхности литосферы, в атмосфере.',math:'\\text{Биосфера}'}], answer:'Биосфера' }] },
+      { id:'g6-3', title:'Азимут', formula:'\\text{Угол между направлением на Север и объектом (0}^\\circ \\text{ - 360}^\\circ)', note:'Север=0°, Восток=90°, Юг=180°, Запад=270°.',
+        explain:`<div class="analogy">Азимут — это "угол поворота" твоего компаса, чтобы посмотреть на нужный объект.</div>`,
+        examples:[{ q:'Азимут на Восток?', steps:[{text:'По часовой стрелке от Севера.',math:'90^\\circ'}], answer:'90°' }] }
+    ]},
+    russian: { name:'Русский язык', icon:'russian', items:[
+      { id:'r6-1', title:'Местоимение', formula:'\\text{Я, ты, он, мы, вы, они}', note:'Указывает на предмет, но не называет его.',
+        explain:`<div class="analogy">Местоимение — "заменитель" имени, как аватарка вместо фото.</div>`,
+        examples:[{ q:'Падеж "ему"?', steps:[{text:'Кому? — Дательный.',math:'\\text{Д.п.}'}], answer:'Дательный падеж' }] },
+      { id:'r6-2', title:'Приставки ПРЕ- и ПРИ-', formula:'\\text{ПРИ- = приближение, ПРЕ- = очень/пере-}', note:'Приехать, прекрасный.',
+        explain:`<p>ПРИ- пишется, если действие приближается, присоединяется. ПРЕ- — если значение "очень" или "пере".</p>`,
+        examples:[{ q:'Пр..ехать', steps:[{text:'Приближение.',math:'\\text{Приехать}'}], answer:'Приехать' }] },
+      { id:'r6-3', title:'Чередующиеся гласные в корне', formula:'\\text{-лаг-/-лож-, -раст-/-рос-, -кас-/-кос-}', note:'Зависит от суффикса А или от согласной.',
+        explain:`<div class="analogy">Если после корня есть суффикс А, пишем И (касА), если нет — О (коснулся).</div>`,
+        examples:[{ q:'Прик..саться', steps:[{text:'Есть суффикс А.',math:'\\text{Прикасаться}'}], answer:'Прикасаться' }] }
+    ]},
+    biology: { name:'Биология', icon:'biology', items:[
+      { id:'b6-1', title:'Царства живой природы', formula:'\\text{Бактерии, Грибы, Растения, Животные}', note:'4 больших группы.',
+        explain:`<p>Грибы занимают особое положение: они не растения и не животные. Они питаются готовыми органическими веществами, но не двигаются.</p>`,
+        examples:[{ q:'К какому царству относится мухомор?', steps:[{text:'Это гриб.',math:'\\text{Грибы}'}], answer:'Грибы' }] },
+      { id:'b6-2', title:'Фотосинтез', formula:'CO_2 + H_2O \\xrightarrow{\\text{свет}} \\text{Глюкоза} + O_2', note:'Происходит в хлоропластах.',
+        explain:`<div class="analogy">Растения — это "кухня", где из воды и углекислого газа на свету готовится еда (сахар), а кислород выделяется наружу.</div>`,
+        examples:[{ q:'Что выделяется при фотосинтезе?', steps:[{text:'Мы этим дышим.',math:'O_2'}], answer:'Кислород (O₂)' }] }
+    ]}
+  }},
+  7: { subjects: {
+    algebra: { name:'Алгебра', icon:'algebra', items:[
+      { id:'a7-1', title:'Линейные уравнения', formula:'ax + b = 0 \\Rightarrow x = -\\frac{b}{a}', note:'С иксами влево, с числами вправо. Меняем знак!',
+        explain:`<div class="analogy">Знак "=" — граница. Перепрыгнул — сменил "одежду" (знак).</div>`,
+        examples:[{ q:'5x - 3 = 2x + 9', steps:[{text:'Переносим.',math:'3x = 12 \\Rightarrow x = 4'}], answer:'x = 4' }] },
+      { id:'a7-2', title:'Степени', formula:'a^n \\cdot a^m = a^{n+m}, \\quad (a^n)^m = a^{n \\cdot m}', note:'При умножении степеней показатели складываются.',
+        explain:`<p>Основание остаётся. При умножении складываем, при делении вычитаем, при возведении в степень — умножаем.</p>`,
+        examples:[{ q:'x^3 \\cdot x^4', steps:[{text:'Складываем степени.',math:'x^{3+4} = x^7'}], answer:'x^7' }] },
+      { id:'a7-3', title:'Одночлены', formula:'(ab)^n = a^n b^n', note:'Каждый множитель возводим в степень.',
+        explain:`<p>Степень произведения равна произведению степеней.</p>`,
+        examples:[{ q:'(2x)^3', steps:[{text:'И 2, и x в куб.',math:'2^3 \\cdot x^3 = 8x^3'}], answer:'8x³' }] },
+      { id:'a7-4', title:'Многочлены', formula:'(a+b)(c+d) = ac + ad + bc + bd', note:'Правило фонтана: каждый с каждым.',
+        explain:`<div class="analogy">Каждый член первой скобки должен "поздороваться" с каждым членом второй.</div>`,
+        examples:[{ q:'(x+2)(x-3)', steps:[{text:'Перемножаем.',math:'x^2 - 3x + 2x - 6 = x^2 - x - 6'}], answer:'x² - x - 6' }] }
+    ]},
+    geometry: { name:'Геометрия', icon:'geometry', items:[
+      { id:'g7-1', title:'Смежные и вертикальные углы', formula:'\\angle 1 + \\angle 2 = 180^\\circ \\text{ (смежные)}', note:'Вертикальные углы равны друг другу.',
+        explain:`<div class="analogy">Вертикальные углы — как отражение в зеркале, они всегда одинаковые.</div>`,
+        examples:[{ q:'Один смежный угол 40°. Найди второй.', steps:[{text:'180° - 40°.',math:'140^\\circ'}], answer:'140°' }] },
+      { id:'g7-2', title:'Признаки равенства треугольников', formula:'\\text{По 2 сторонам и углу, по 3 сторонам, по стороне и 2 углам}', note:'3 признака.',
+        explain:`<p>Если элементы одного треугольника совпадают с элементами другого, то треугольники равны.</p>`,
+        examples:[{ q:'Если 3 стороны равны?', steps:[{text:'Это 3-й признак.',math:'\\text{Треугольники равны}'}], answer:'Равны' }] },
+      { id:'g7-3', title:'Медиана, биссектриса, высота', formula:'\\text{Медиана - к середине, высота - под 90°, биссектриса - делит угол}', note:'В равнобедренном треугольнике они совпадают.',
+        explain:`<p>Медиана делит сторону пополам. Биссектриса делит угол пополам. Высота падает под прямым углом.</p>`,
+        examples:[{ q:'Какая линия делит угол пополам?', steps:[{text:'От слова "биссектор" - пополам.',math:'\\text{Биссектриса}'}], answer:'Биссектриса' }] }
+    ]},
+    physics: { name:'Физика', icon:'physics', items:[
+      { id:'p7-1', title:'Плотность', formula:'\\rho = \\frac{m}{V}', note:'Плотность = масса / объём.',
+        explain:`<div class="analogy">Килограмм пуха и килограмм свинца весят одинаково, но свинец меньше по объёму — его плотность выше.</div>`,
+        examples:[{ q:'m=600 г, V=200 см³', steps:[{text:'ρ = m/V.',math:'\\rho = 3 \\text{ г/см}^3'}], answer:'3 г/см³' }] },
+      { id:'p7-2', title:'Сила тяжести', formula:'F = m \\cdot g, \\quad g \\approx 10 \\text{ Н/кг}', note:'Действует вертикально вниз.',
+        explain:`<p>Это сила, с которой Земля притягивает тело к себе.</p>`,
+        examples:[{ q:'m = 5 кг. Найти F.', steps:[{text:'F = 5 · 10.',math:'F = 50 \\text{ Н}'}], answer:'50 Н' }] },
+      { id:'p7-3', title:'Сила трения', formula:'F_{\\text{тр}} = \\mu N', note:'μ — коэффициент трения, N — сила нормального давления.',
+        explain:`<div class="analogy">Трение мешает санкам скользить. Чем тяжелее санки (N) и шершавее снег (μ), тем труднее.</div>`,
+        examples:[{ q:'N=100Н, μ=0.2', steps:[{text:'F = 100·0.2',math:'= 20 \\text{ Н}'}], answer:'20 Н' }] },
+      { id:'p7-4', title:'Механическая работа', formula:'A = F \\cdot S', note:'Работа = Сила × Путь.',
+        explain:`<div class="analogy">Ты тащишь санки. Чем сильнее тянешь (F) и чем дальше (S), тем больше работы совершил.</div>`,
+        examples:[{ q:'F=10Н, S=5м', steps:[{text:'A = 10·5',math:'= 50 \\text{ Дж}'}], answer:'50 Дж' }] }
+    ]},
+    russian: { name:'Русский язык', icon:'russian', items:[
+      { id:'r7-1', title:'Причастие', formula:'\\text{Какой? Что делающий?}', note:'Суффиксы: -ущ-/-ющ-, -ащ-/-ящ-, -вш-.',
+        explain:`<div class="analogy">Причастие — "прилагательное, созданное из глагола". Не "красивый", а "читающий".</div>`,
+        examples:[{ q:'Найди причастие в предложении.', steps:[{text:'Отвечает на вопрос "какой?".',math:''}], answer:'читающий (пример)' }] },
+      { id:'r7-2', title:'Деепричастие', formula:'\\text{Что делая? Что сделав?}', note:'Обозначает добавочное действие.',
+        explain:`<div class="analogy">Деепричастие — это "второе действие" в предложении, которое происходит одновременно с основным.</div>`,
+        examples:[{ q:'"Читая книгу, он заснул."', steps:[{text:'Что делая? Читая.',math:'\\text{деепричастие}'}], answer:'читая' }] },
+      { id:'r7-3', title:'Наречие', formula:'\\text{Как? Когда? Где? Куда?}', note:'Неизменяемая часть речи.',
+        explain:`<p>Наречия не склоняются и не спрягаются. Отвечают на вопросы образа действия, времени, места.</p>`,
+        examples:[{ q:'Часть речи "быстро"?', steps:[{text:'Как?',math:'\\text{Наречие}'}], answer:'Наречие' }] },
+      { id:'r7-4', title:'Слитное и раздельное написание НЕ', formula:'\\text{НЕ с глаголами — раздельно}', note:'Кроме слов, которые без НЕ не употребляются.',
+        explain:`<div class="analogy">"НЕ" и глагол — как поссорившиеся друзья, всегда стоят отдельно.</div>`,
+        examples:[{ q:'(Не)знаю', steps:[{text:'Глагол.',math:'\\text{Не знаю}'}], answer:'Не знаю' }] }
+    ]}
+  }},
+  8: { subjects: {
+    algebra: { name:'Алгебра', icon:'algebra', items:[
+      { id:'a8-1', title:'Квадратные уравнения', formula:'x = \\frac{-b \\pm \\sqrt{D}}{2a}, \\quad D = b^2 - 4ac', note:'D > 0 — 2 корня, D = 0 — 1, D < 0 — нет.',
+        explain:`<div class="analogy">D — "детектор": положительный — 2 корня, нулевой — 1, отрицательный — нет.</div>`,
+        examples:[{ q:'x²−5x+6=0', steps:[{text:'D = 25−24=1.',math:'x_1=3, \\; x_2=2'}], answer:'x₁=3, x₂=2' }] },
+      { id:'a8-2', title:'Теорема Виета', formula:'x_1 + x_2 = -p, \\quad x_1 \\cdot x_2 = q', note:'Для x²+px+q=0: сумма = -p, произведение = q.',
+        explain:`<div class="analogy">Ищем два числа, которые в сумме дают -p, а при умножении — q.</div>`,
+        examples:[{ q:'x² - 5x + 6 = 0', steps:[{text:'Сумма = 5, произведение = 6.',math:'\\text{Числа 2 и 3}'}], answer:'2 и 3' }] },
+      { id:'a8-3', title:'Формулы сокращённого умножения', formula:'(a+b)^2 = a^2 + 2ab + b^2', note:'Квадрат суммы и разности.',
+        explain:`<ul><li>(a+b)² = a² + 2ab + b²</li><li>(a-b)² = a² - 2ab + b²</li><li>a² - b² = (a-b)(a+b)</li></ul>`,
+        examples:[{ q:'Раскрой (x+3)²', steps:[{text:'По формуле квадрата суммы.',math:'x^2 + 6x + 9'}], answer:'x² + 6x + 9' }] },
+      { id:'a8-4', title:'Неравенства', formula:'ax > b', note:'При делении на отрицательное число знак переворачивается!',
+        explain:`<div class="analogy">Если умножить обе части неравенства на -1, то "больше" станет "меньше".</div>`,
+        examples:[{ q:'-2x > 6', steps:[{text:'Делим на -2, меняем знак.',math:'x < -3'}], answer:'x < -3' }] }
+    ]},
+    geometry: { name:'Геометрия', icon:'geometry', items:[
+      { id:'g8-1', title:'Теорема Пифагора', formula:'c^2 = a^2 + b^2', note:'ТОЛЬКО для прямоугольных треугольников! c — гипотенуза.',
+        explain:`<div class="analogy">Гипотенуза — самая длинная сторона, напротив прямого угла (90°).</div>`,
+        examples:[{ q:'Катеты 3 и 4. Найти гипотенузу.', steps:[{text:'c² = 9 + 16 = 25.',math:'c = 5'}], answer:'5' }] },
+      { id:'g8-2', title:'Подобие треугольников', formula:'\\frac{a}{a_1} = \\frac{b}{b_1} = k', note:'k — коэффициент подобия.',
+        explain:`<p>Подобные треугольники имеют равные углы, а стороны пропорциональны.</p>`,
+        examples:[{ q:'Стороны 3 и 6. Коэффициент?', steps:[{text:'6/3 = 2.',math:'k=2'}], answer:'2' }] },
+      { id:'g8-3', title:'Вписанная и описанная окружность', formula:'S = p \\cdot r, \\quad R = \\frac{abc}{4S}', note:'r - вписанная, R - описанная.',
+        explain:`<p>Вписанная окружность касается всех сторон, описанная проходит через все вершины.</p>`,
+        examples:[{ q:'Где центр описанной окружности прямоугольного треугольника?', steps:[{text:'На середине гипотенузы.',math:'\\text{Середина гипотенузы}'}], answer:'На середине гипотенузы' }] }
+    ]},
+    physics: { name:'Физика', icon:'physics', items:[
+      { id:'p8-1', title:'Давление', formula:'p = \\frac{F}{S}', note:'Чем меньше площадь, тем больше давление.',
+        explain:`<div class="analogy">На лыжах не проваливаешься (S большая). На каблуках — проваливаешься (S маленькая).</div>`,
+        examples:[{ q:'F=100 Н, S=2 м²', steps:[{text:'p = F/S.',math:'p = 50 \\text{ Па}'}], answer:'50 Па' }] },
+      { id:'p8-2', title:'Закон Архимеда', formula:'F_A = \\rho_{\\text{ж}} \\cdot g \\cdot V_{\\text{т}}', note:'Выталкивающая сила = вес вытесненной жидкости.',
+        explain:`<p>Тело в жидкости теряет в весе столько, сколько весит вытесненная им жидкость.</p>`,
+        examples:[{ q:'V=2 м³, ρ воды=1000 кг/м³', steps:[{text:'F = 1000·10·2.',math:'F_A = 20000 \\text{ Н}'}], answer:'20000 Н' }] },
+      { id:'p8-3', title:'Закон Ома', formula:'I = \\frac{U}{R}', note:'Сила тока прямо пропорциональна напряжению.',
+        explain:`<div class="analogy">U — "давление" воды, R — "узкая труба", I — "поток".</div>`,
+        examples:[{ q:'U=12 В, R=4 Ом', steps:[{text:'I = U/R.',math:'I = 3 \\text{ А}'}], answer:'3 А' }] },
+      { id:'p8-4', title:'Мощность тока', formula:'P = U \\cdot I', note:'Работа тока в единицу времени.',
+        explain:`<div class="analogy">Мощность — это "прожорливость" прибора. Чем мощнее чайник, тем больше он ест электричества.</div>`,
+        examples:[{ q:'U=220В, I=2А', steps:[{text:'P = 220·2',math:'= 440 \\text{ Вт}'}], answer:'440 Вт' }] }
+    ]},
+    chemistry: { name:'Химия', icon:'chemistry', items:[
+      { id:'c8-1', title:'Моль и молярная масса', formula:'n = \\frac{m}{M}, \\quad N_A = 6{,}02 \\cdot 10^{23}', note:'Моль — количество вещества.',
+        explain:`<div class="analogy">Моль — "химическая дюжина". Как 12 штук, только 6,02·10²³.</div>`,
+        examples:[{ q:'36 г H₂O (M=18)', steps:[{text:'n = 36/18.',math:'= 2 \\text{ моль}'}], answer:'2 моль' }] },
+      { id:'c8-2', title:'Валентность', formula:'\\text{Валентность} = \\text{число связей}', note:'У водорода I, у кислорода II.',
+        explain:`<p>Валентность показывает, сколько связей может образовать атом.</p>`,
+        examples:[{ q:'Валентность O в H₂O?', steps:[{text:'Кислород связан с 2 водородами.',math:'\\text{II}'}], answer:'II' }] },
+      { id:'c8-3', title:'Основные классы неорганических веществ', formula:'\\text{Оксиды, Кислоты, Основания, Соли}', note:'Кислоты - H, основания - OH.',
+        explain:`<p>Оксиды (CO2), Кислоты (HCl), Основания (NaOH), Соли (NaCl).</p>`,
+        examples:[{ q:'К какому классу относится NaOH?', steps:[{text:'Содержит OH-группу.',math:'\\text{Основание (щелочь)}'}], answer:'Основание' }] }
+    ]}
+  }},
+  9: { subjects: {
+    algebra: { name:'Алгебра', icon:'algebra', items:[
+      { id:'a9-1', title:'Арифметическая прогрессия', formula:'a_n = a_1 + d(n-1)', note:'d — разность (шаг).',
+        explain:`<div class="analogy">Прогрессия — как лестница с одинаковой высотой ступенек (d).</div>`,
+        examples:[{ q:'a₁=2, d=3. Найти a₁₀.', steps:[{text:'a₁₀ = 2 + 3·9.',math:'= 29'}], answer:'29' }] },
+      { id:'a9-2', title:'Квадратный корень', formula:'\\sqrt{a \\cdot b} = \\sqrt{a} \\cdot \\sqrt{b}', note:'Корень из произведения = произведение корней.',
+        explain:`<p>Корень из степени: √(a²) = |a|. Корень из частного: √(a/b) = √a / √b.</p>`,
+        examples:[{ q:'√50', steps:[{text:'50 = 25·2.',math:'\\sqrt{25 \\cdot 2} = 5\\sqrt{2}'}], answer:'5√2' }] },
+      { id:'a9-3', title:'Геометрическая прогрессия', formula:'b_n = b_1 \\cdot q^{n-1}', note:'q — знаменатель прогрессии.',
+        explain:`<div class="analogy">Каждый раз сумма увеличивается в q раз. Как снежный ком.</div>`,
+        examples:[{ q:'b1=2, q=3. Найти b4.', steps:[{text:'b4 = 2·3³.',math:'= 54'}], answer:'54' }] }
+    ]},
+    geometry: { name:'Геометрия', icon:'geometry', items:[
+      { id:'g9-1', title:'Площадь треугольника', formula:'S = \\frac{1}{2} a \\cdot h', note:'Половина основания на высоту.',
+        explain:`<div class="analogy">Треугольник — ровно половина параллелограмма с тем же основанием и высотой.</div>`,
+        examples:[{ q:'a=10, h=6', steps:[{text:'S = 1/2 · 10 · 6.',math:'= 30'}], answer:'30' }] },
+      { id:'g9-2', title:'Векторы', formula:'\\vec{AB} = (x_2 - x_1, y_2 - y_1)', note:'Вектор — направленный отрезок.',
+        explain:`<p>Координаты вектора: из конца вычитаем начало.</p>`,
+        examples:[{ q:'A(1,2), B(4,6). Найти вектор AB.', steps:[{text:'(4-1, 6-2).',math:'\\vec{AB} = (3, 4)'}], answer:'(3, 4)' }] },
+      { id:'g9-3', title:'Длина окружности и площадь круга', formula:'C = 2\\pi R, \\quad S = \\pi R^2', note:'π ≈ 3.14.',
+        explain:`<p>Длина окружности — это длина нитки, которой обмотали круг.</p>`,
+        examples:[{ q:'R=2. S?', steps:[{text:'π·2²',math:'4\\pi'}], answer:'4π' }] }
+    ]},
+    physics: { name:'Физика', icon:'physics', items:[
+      { id:'p9-1', title:'Второй закон Ньютона', formula:'F = m \\cdot a', note:'Ускорение прямо пропорционально силе и обратно массе.',
+        explain:`<div class="analogy">Толкни лёгкую тележку и грузовик: тележка улетит, грузовик едва сдвинется.</div>`,
+        examples:[{ q:'m=2, F=10', steps:[{text:'a = F/m.',math:'a = 5 \\text{ м/с}^2'}], answer:'5 м/с²' }] },
+      { id:'p9-2', title:'Импульс тела', formula:'p = m \\cdot v', note:'p — импульс, сохраняется в замкнутой системе.',
+        explain:`<p>Импульс показывает, насколько трудно остановить движущееся тело.</p>`,
+        examples:[{ q:'m=2, v=5', steps:[{text:'p = 2·5.',math:'p = 10'}], answer:'10 кг·м/с' }] },
+      { id:'p9-3', title:'Свободное падение', formula:'h = \\frac{gt^2}{2}', note:'g ≈ 9.8 или 10 м/с².',
+        explain:`<p>Если предмет просто отпустить, он падает с ускорением свободного падения.</p>`,
+        examples:[{ q:'t=2c, g=10. Найти h.', steps:[{text:'h = 10·4/2.',math:'= 20 \\text{ м}'}], answer:'20 м' }] }
+    ]},
+    informatics: { name:'Информатика', icon:'informatics', items:[
+      { id:'i9-1', title:'Двоичная система', formula:'101_2 = 1 \\cdot 2^2 + 0 \\cdot 2^1 + 1 \\cdot 2^0', note:'Только 0 и 1.',
+        explain:`<div class="analogy">Двоичное — как лампочки: 1 = горит (учитываем вес), 0 = выключена.</div>`,
+        examples:[{ q:'101₂ → 10-я', steps:[{text:'1·4 + 0·2 + 1·1.',math:'= 5'}], answer:'5' }] },
+      { id:'i9-2', title:'Алгоритмы', formula:'\\text{Свойства: дискретность, понятность, конечность}', note:'Точная последовательность команд.',
+        explain:`<p>Алгоритм должен привести к результату за конечное число шагов.</p>`,
+        examples:[{ q:'Рецепт супа — это алгоритм?', steps:[{text:'Есть шаги, результат.',math:'\\text{Да}'}], answer:'Да' }] }
+    ]}
+  }},
+  10: { subjects: {
+    algebra: { name:'Алгебра', icon:'algebra', items:[
+      { id:'a10-1', title:'Тригонометрия', formula:'\\sin^2\\alpha + \\cos^2\\alpha = 1', note:'Основное тригонометрическое тождество.',
+        explain:`<div class="analogy">Это теорема Пифагора (x²+y²=1), но для круга с радиусом 1.</div>`,
+        examples:[{ q:'sin α, если cos α = 0.8 (1 четв.).', steps:[{text:'sin²α = 1 - 0.64 = 0.36.',math:'\\sin\\alpha = 0.6'}], answer:'0.6' }] },
+      { id:'a10-2', title:'Логарифмы', formula:'\\log_a b = c \\Leftrightarrow a^c = b', note:'Логарифм — это показатель степени.',
+        explain:`<div class="analogy">log₂ 8 = 3, потому что 2³ = 8. Логарифм — "спрятанная" степень.</div>`,
+        examples:[{ q:'log₃ 81', steps:[{text:'3⁴=81.',math:'\\log_3 81 = 4'}], answer:'4' }] },
+      { id:'a10-3', title:'Производная', formula:'(x^n)\' = n x^{n-1}', note:'Производная — скорость изменения функции.',
+        explain:`<div class="analogy">Если функция — путь, то производная — спидометр (скорость).</div>`,
+        examples:[{ q:'f(x) = x³', steps:[{text:'Степень вперед, степень -1.',math:'f\'(x) = 3x^2'}], answer:'3x²' }] },
+      { id:'a10-4', title:'Свойства логарифмов', formula:'\\log_a(xy) = \\log_a x + \\log_a y', note:'Сумма логарифмов = логарифм произведения.',
+        explain:`<p>Логарифмы превращают умножение в сложение, что очень удобно для вычислений.</p>`,
+        examples:[{ q:'log 2 + log 5', steps:[{text:'log(2·5)',math:'\\log 10 = 1'}], answer:'1' }] }
+    ]},
+    geometry: { name:'Геометрия', icon:'geometry', items:[
+      { id:'g10-1', title:'Объёмы тел', formula:'V_{\\text{цил}} = \\pi R^2 h, \\quad V_{\\text{кон}} = \\frac{1}{3} \\pi R^2 h', note:'Конус — треть цилиндра.',
+        explain:`<div class="analogy">Чтобы наполнить цилиндр, нужно ровно 3 таких же конуса.</div>`,
+        examples:[{ q:'V конуса: R=3, h=10, π≈3', steps:[{text:'V = 1/3 · 3 · 9 · 10.',math:'= 90'}], answer:'90' }] },
+      { id:'g10-2', title:'Объём шара', formula:'V = \\frac{4}{3} \\pi R^3', note:'Радиус в 2 раза больше — объём в 8 раз больше (2³).',
+        explain:`<div class="analogy">Шар — "толстый" круг. Увеличение радиуса сильно увеличивает объём.</div>`,
+        examples:[{ q:'R=3, π≈3', steps:[{text:'V = 4/3 · 3 · 27.',math:'= 108'}], answer:'108' }] }
+    ]},
+    physics: { name:'Физика', icon:'physics', items:[
+      { id:'p10-1', title:'Уравнение Менделеева-Клапейрона', formula:'pV = \\nu RT', note:'Уравнение состояния идеального газа.',
+        explain:`<p>Температура всегда в Кельвинах (T = t°C + 273)!</p><div class="analogy">Если нагреть газ в баллоне, давление вырастет — молекулы бьют сильнее.</div>`,
+        examples:[{ q:'T увеличить в 2 раза (V=const). Как изменится p?', steps:[{text:'p ~ T.',math:'p \\text{ увеличится в 2 раза}'}], answer:'Увеличится в 2 раза' }] },
+      { id:'p10-2', title:'Закон сохранения энергии (Термодинамика)', formula:'Q = \\Delta U + A', note:'Первый закон термодинамики.',
+        explain:`<p>Тепло, переданное системе, идет на изменение внутренней энергии и на совершение работы.</p>`,
+        examples:[{ q:'Газ совершил работу 20Дж, получив 50Дж тепла.', steps:[{text:'ΔU = Q - A',math:'\\Delta U = 30 \\text{ Дж}'}], answer:'30 Дж' }] }
+    ]},
+    chemistry: { name:'Химия', icon:'chemistry', items:[
+      { id:'c10-1', title:'Алканы (CnH2n+2)', formula:'C_nH_{2n+2}', note:'Метан, Этан, Пропан, Бутан. Только одинарные связи.',
+        explain:`<div class="analogy">Алканы — "насыщенные" молекулы, больше водорода не влезет.</div>`,
+        examples:[{ q:'Формула пропана (n=3)?', steps:[{text:'C₃H₂·³⁺².',math:'C_3H_8'}], answer:'C₃H₈' }] },
+      { id:'c10-2', title:'Алкены (CnH2n)', formula:'C_nH_{2n}', note:'Одна двойная связь. Этен, пропен.',
+        explain:`<p>Алкены — непредельные углеводороды с одной двойной связью C=C.</p>`,
+        examples:[{ q:'Формула этена (n=2)?', steps:[{text:'C₂H₂·².',math:'C_2H_4'}], answer:'C₂H₄' }] },
+      { id:'c10-3', title:'Спирты', formula:'R-OH', note:'Функциональная группа -OH.',
+        explain:`<p>Этанол C2H5OH — основа алкогольных напитков.</p>`,
+        examples:[{ q:'Формула этанола?', steps:[{text:'C2H5OH',math:''}], answer:'C₂H₅OH' }] }
+    ]},
+    informatics: { name:'Информатика', icon:'informatics', items:[
+      { id:'i10-1', title:'Основы Python', formula:'\\text{print(), input(), if, else, for, while}', note:'Отступы (4 пробела) обязательны.',
+        explain:`<p>Python читается как английский язык. Переменные не требуют объявления типа.</p>`,
+        examples:[{ q:'Вывести сумму a и b.', steps:[{text:'Используем print.',math:'\\text{print(a + b)}'}], answer:'print(a + b)' }] },
+      { id:'i10-2', title:'Массивы (Списки)', formula:'A = [1, 2, 3]', note:'Индексация с нуля: A[0] = 1.',
+        explain:`<p>Массив — упорядоченный набор элементов. В Python это list.</p>`,
+        examples:[{ q:'Взять первый элемент', steps:[{text:'Индекс 0.',math:'A[0]'}], answer:'A[0]' }] }
+    ]}
+  }},
+  11: { subjects: {
+    algebra: { name:'Алгебра', icon:'algebra', items:[
+      { id:'a11-1', title:'Интегралы', formula:'\\int x^n dx = \\frac{x^{n+1}}{n+1} + C', note:'Интеграл — обратная операция производной.',
+        explain:`<div class="analogy">Если производная — спидометр, то интеграл — одометр (показывает пройденный путь по скорости).</div>`,
+        examples:[{ q:'∫ x² dx', steps:[{text:'Степень +1, делим на новую.',math:'\\frac{x^3}{3} + C'}], answer:'x³/3 + C' }] },
+      { id:'a11-2', title:'Теория вероятностей', formula:'P(A) = \\frac{m}{n}', note:'m — благоприятные, n — все исходы.',
+        explain:`<div class="analogy">Бросок кубика: P("6") = 1/6, потому что 1 благоприятный из 6 возможных.</div>`,
+        examples:[{ q:'3 красных и 7 синих шаров. P(красный)?', steps:[{text:'m=3, n=10.',math:'P = 0{,}3'}], answer:'0,3' }] },
+      { id:'a11-3', title:'Производная сложной функции', formula:'(f(g(x)))\' = f\'(g(x)) \\cdot g\'(x)', note:'Правило цепочки.',
+        explain:`<p>Сначала берем производную от внешней функции, затем умножаем на производную внутренней.</p>`,
+        examples:[{ q:'(sin 2x)\'', steps:[{text:'Внешняя sin, внутренняя 2x.',math:'\\cos(2x) \\cdot 2'}], answer:'2cos(2x)' }] }
+    ]},
+    geometry: { name:'Геометрия', icon:'geometry', items:[
+      { id:'g11-1', title:'Векторы в пространстве', formula:'\\vec{a} \\cdot \\vec{b} = x_1 x_2 + y_1 y_2 + z_1 z_2', note:'Скалярное произведение = 0 для перпендикулярных.',
+        explain:`<p>Длина вектора: корень из суммы квадратов координат.</p>`,
+        examples:[{ q:'Длина (3, 4, 0)', steps:[{text:'√(9+16+0).',math:'= 5'}], answer:'5' }] }
+    ]},
+    physics: { name:'Физика', icon:'physics', items:[
+      { id:'p11-1', title:'Фотоэффект', formula:'h\\nu = A_{\\text{вых}} + \\frac{mv^2}{2}', note:'Энергия фотона = работа выхода + кинетическая энергия.',
+        explain:`<p>Фотон выбивает электрон. Часть энергии на "вырывание", остаток — на скорость.</p>`,
+        examples:[{ q:'Увеличить частоту ν. Что с кин. энергией?', steps:[{text:'hν растёт.',math:'\\text{кинетическая тоже растёт}'}], answer:'Увеличится' }] },
+      { id:'p11-2', title:'Радиоактивный распад', formula:'N = N_0 \\cdot 2^{-t/T}', note:'T — период полураспада.',
+        explain:`<p>Каждый период полураспада количество радиоактивных атомов уменьшается в 2 раза.</p>`,
+        examples:[{ q:'t = 2T', steps:[{text:'Останется 1/4.',math:'N = N_0 / 4'}], answer:'Уменьшится в 4 раза' }] }
+    ]},
+    chemistry: { name:'Химия', icon:'chemistry', items:[
+      { id:'c11-1', title:'Реакции ионного обмена', formula:'\\text{Идут до конца при: осадок ↓, газ ↑, вода H₂O}', note:'Сильные электролиты пишем ионами.',
+        explain:`<p>Составь полное ионное, сократи одинаковые ионы слева и справа.</p>`,
+        examples:[{ q:'HCl + NaOH', steps:[{text:'Сокращаем Na⁺ и Cl⁻.',math:'H^+ + OH^- \\rightarrow H_2O'}], answer:'H⁺ + OH⁻ → H₂O' }] },
+      { id:'c11-2', title:'ОВР (Окислительно-восстановительные)', formula:'\\text{Окисление: отдача e⁻} \\quad \\text{Восстановление: приём e⁻}', note:'Повышение степени окисления — окисление.',
+        explain:`<p>Кто отдаёт электроны — окисляется (восстановитель). Кто принимает — восстанавливается (окислитель).</p>`,
+        examples:[{ q:'Na⁰ → Na⁺ + e⁻', steps:[{text:'Na отдаёт e⁻, СО повышается.',math:'\\text{окисление}'}], answer:'Окисление, Na — восстановитель' }] },
+      { id:'c11-3', title:'Полимеры', formula:'n CH_2=CH_2 \\rightarrow (-CH_2-CH_2-)_n', note:'Реакция полимеризации.',
+        explain:`<p>Мономеры соединяются в длинную цепь — полимер. Пример: полиэтилен из этилена.</p>`,
+        examples:[{ q:'Как называется процесс?', steps:[{text:'Много маленьких в одно большое.',math:'\\text{Полимеризация}'}], answer:'Полимеризация' }] }
+    ]},
+    informatics: { name:'Информатика', icon:'informatics', items:[
+      { id:'i11-1', title:'Алгебра логики', formula:'\\text{И: оба 1. ИЛИ: хотя бы 1. НЕ: инверсия.}', note:'И — строгий, ИЛИ — добрый.',
+        explain:`<div class="analogy">И — "И уроки, И уборка" (оба). ИЛИ — "Или чай, или кофе" (хотя бы одно).</div>`,
+        examples:[{ q:'(1 И 0) ИЛИ (НЕ 0)', steps:[{text:'1 И 0 = 0. НЕ 0 = 1. 0 ИЛИ 1 = 1.',math:''}], answer:'1 (истина)' }] },
+      { id:'i11-2', title:'Базы данных (SQL)', formula:'\\text{SELECT * FROM table WHERE cond}', note:'SELECT выбирает, WHERE фильтрует.',
+        explain:`<p>SQL — язык запросов к базам данных.</p>`,
+        examples:[{ q:'Ученики старше 16.', steps:[{text:'SELECT + WHERE.',math:'\\text{SELECT * FROM students WHERE age > 16}'}], answer:'SELECT * FROM students WHERE age > 16' }] }
+    ]},
+    social: { name:'Обществознание', icon:'social', items:[
+      { id:'s11-1', title:'Права и обязанности', formula:'\\text{Конституция РФ — основной закон}', note:'Права + обязанности = баланс.',
+        explain:`<div class="analogy">Права — "что можно", обязанности — "что должен". Одно без другого не работает.</div>`,
+        examples:[{ q:'Что обязанность?', steps:[{text:'Платить налоги — обязанность.',math:''}], answer:'Платить налоги' }] },
+      { id:'s11-2', title:'Экономика. Спрос и предложение', formula:'Q_d = f(P), \\quad Q_s = f(P)', note:'Закон спроса: цена выше — спрос ниже.',
+        explain:`<p>Спрос — сколько хотят купить. Предложение — сколько готовы продать. Равновесие на пересечении.</p>`,
+        examples:[{ q:'Если цена вырастет, что будет со спросом?', steps:[{text:'Люди будут меньше покупать.',math:'\\text{Спрос упадет}'}], answer:'Упадет' }] }
+    ]}
+  }}
+};
+
+const Store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+let currentTheme = Store.get('shkolaum_theme', 'dark');
+document.body.setAttribute('data-theme', currentTheme);
+const themeBtn = document.getElementById('themeBtn');
+function updateThemeIcon(isDark) {
+  themeBtn.innerHTML = isDark 
+    ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>'
+    : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+}
+updateThemeIcon(currentTheme === 'dark');
+function renderMath(c) {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(c, { delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false });
+  }
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+const App = {
+  view:'home', classId:null, subjectId:null, itemId:null,
+  openDiscordModal() { document.getElementById('discordModal').classList.add('open'); },
+  closeDiscordModal(e) { if (e && e.target.id !== 'discordModal') return; document.getElementById('discordModal').classList.remove('open'); },
+  goDiscord() { document.getElementById('discordModal').classList.remove('open'); window.open('https://discord.gg/SCBDrW28Wr', '_blank', 'noopener'); },
+  home() { this.view='home'; this.classId=this.subjectId=this.itemId=null; this.render(); window.scrollTo({top:0,behavior:'smooth'}); },
+  goClass(c) { this.view='class'; this.classId=c; this.subjectId=this.itemId=null; this.render(); window.scrollTo({top:0,behavior:'smooth'}); },
+  goSubject(s) { this.view='subject'; this.subjectId=s; this.itemId=null; this.render(); window.scrollTo({top:0,behavior:'smooth'}); },
+  goItem(i) { this.view='item'; this.itemId=i; this.render(); window.scrollTo({top:0,behavior:'smooth'}); },
+  toggleTheme() {
+    currentTheme = currentTheme==='dark'?'light':'dark';
+    document.body.setAttribute('data-theme', currentTheme);
+    Store.set('shkolaum_theme', currentTheme);
+    updateThemeIcon(currentTheme === 'dark');
+  },
+  render() {
+    const app = document.getElementById('app');
+    if (this.view==='home') app.innerHTML = this.renderHome();
+    else if (this.view==='class') app.innerHTML = this.renderClass();
+    else if (this.view==='subject') app.innerHTML = this.renderSubject();
+    else if (this.view==='item') app.innerHTML = this.renderItem();
+    requestAnimationFrame(() => renderMath(app));
+  },
+  renderHome() {
+    let cards = '';
+    for (let i=1;i<=11;i++) {
+      const has = DATA[i] && Object.keys(DATA[i].subjects||{}).length > 0;
+      cards += `<div class="class-card" style="animation-delay:${i*.06}s" onclick="App.goClass(${i})">
+        <span class="num">${i}</span><span class="lbl">${has?'формулы':'скоро'}</span></div>`;
+    }
+    return `<div class="hero-home"><h1>Все формулы и правила<br>для <em>1–11 класса</em></h1>
+      <p>Простым языком. С аналогиями и разобранными примерами. Поймёт каждый.</p></div>
+      <div class="class-grid">${cards}</div>`;
+  },
+  renderClass() {
+    const data = DATA[this.classId];
+    if (!data || !data.subjects) return `<div class="empty"><div class="ico">📭</div><h3>Скоро добавим</h3></div>`;
+    let cards='', idx=0;
+    for (const [sid, subj] of Object.entries(data.subjects)) {
+      const count = (subj.items||[]).length;
+      if (!count) continue;
+      const iconSvg = ICONS[subj.icon] || ICONS.math;
+      cards += `<div class="card-subject" style="animation-delay:${idx*.08}s" onclick="App.goSubject('${sid}')">
+        <div class="subject-ico">${iconSvg}</div><div>
+        <div class="subject-name">${subj.name}</div>
+        <div class="subject-cnt">${count} ${count===1?'тема':count<5?'темы':'тем'}</div></div></div>`;
+      idx++;
+    }
+    return `<div class="crumbs"><a onclick="App.home()">Главная</a><span class="sep">/</span><span class="cur">${this.classId} класс</span></div>
+      <h1 style="font-size:32px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px">${this.classId} класс</h1>
+      <p style="color:var(--text-muted);font-size:15px">Формулы и примеры по предметам</p>
+      <div class="grid-subjects">${cards}</div>`;
+  },
+  renderSubject() {
+    const cls=DATA[this.classId], subj=cls.subjects[this.subjectId];
+    if (!subj || !subj.items || !subj.items.length) return `<div class="empty"><div class="ico">📝</div><h3>Тем пока нет</h3></div>`;
+    let items = subj.items.map((it,idx)=>`<div class="card-formula" style="animation-delay:${idx*.08}s" onclick="App.goItem('${it.id}')">
+      <div class="formula-title">${esc(it.title)}</div>
+      <div class="formula-preview">$${it.formula}$</div></div>`).join('');
+    return `<div class="crumbs"><a onclick="App.home()">Главная</a><span class="sep">/</span>
+      <a onclick="App.goClass(${this.classId})">${this.classId} класс</a><span class="sep">/</span><span class="cur">${subj.name}</span></div>
+      <h1 style="font-size:28px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px">${subj.name}</h1>
+      <p style="color:var(--text-muted);font-size:14px">${this.classId} класс · ${subj.items.length} тем</p>
+      <div class="formula-list">${items}</div>`;
+  },
+  renderItem() {
+    const cls=DATA[this.classId], subj=cls.subjects[this.subjectId];
+    const item = subj.items.find(i=>i.id===this.itemId);
+    if (!item) return `<div class="empty"><h3>Не найдено</h3></div>`;
+    let examplesHtml = (item.examples||[]).map(ex => {
+      let steps = (ex.steps||[]).map((s,i)=>`<div class="step">
+        <div class="step-num">${i+1}</div>
+        <div class="step-body"><div>${s.text}</div>
+        ${s.math?`<div class="step-math">$${s.math}$</div>`:''}</div></div>`).join('');
+      return `<div class="example-card">
+        <div class="example-q">${esc(ex.q)}</div>
+        <div class="example-solution">${steps}</div>
+        <div class="example-answer">✅ ${esc(ex.answer)}</div></div>`;
+    }).join('');
+    return `<div class="crumbs"><a onclick="App.home()">Главная</a><span class="sep">/</span>
+      <a onclick="App.goClass(${this.classId})">${this.classId} класс</a><span class="sep">/</span>
+      <a onclick="App.goSubject('${this.subjectId}')">${subj.name}</a><span class="sep">/</span>
+      <span class="cur">${esc(item.title)}</span></div>
+      <div class="detail-header"><h1>${esc(item.title)}</h1>
+      <div class="detail-tags"><span>📚 ${subj.name}</span><span>🎓 ${this.classId} класс</span></div></div>
+      <div class="formula-hero"><div class="label">Формула</div>
+      <div class="big-formula">$${item.formula}$</div>
+      <div class="note">${item.note}</div></div>
+      <div class="explain-block"><h2>Как это работает</h2>${item.explain}</div>
+      <h2 style="font-size:22px;font-weight:800;margin:36px 0 20px;display:flex;align-items:center;gap:10px">✏️ Примеры</h2>
+      ${examplesHtml}`;
+  }
+};
+
+function searchAll(q) {
+  q = q.toLowerCase().trim(); if (!q) return [];
+  const results = [];
+  for (let c=1;c<=11;c++) {
+    const cls=DATA[c]; if (!cls) continue;
+    for (const [sid,subj] of Object.entries(cls.subjects||{})) {
+      (subj.items||[]).forEach(item => {
+        const hay = (item.title+' '+item.formula+' '+item.explain+' '+(item.note||'')).toLowerCase();
+        if (hay.includes(q)) results.push({classId:c, subjectId:sid, subjectName:subj.name, item});
+      });
+    }
+  }
+  return results;
+}
+function doSearch(q) {
+  const results = searchAll(q), app = document.getElementById('app');
+  if (!results.length) {
+    app.innerHTML = `<div class="empty"><div class="ico">🔍</div><h3>Ничего не найдено</h3>
+      <p>Попробуйте другой запрос или спросите в Discord!</p>
+      <p style="margin-top:20px"><button onclick="App.openDiscordModal()" style="background:var(--discord);color:#fff;padding:12px 24px;border:none;border-radius:12px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px;box-shadow:0 6px 20px rgba(88,101,242,0.35)">→ Наш Discord</button></p></div>`;
+    return;
+  }
+  let rows = results.map(r=>`<div class="card-formula" onclick="App.classId=${r.classId};App.subjectId='${r.subjectId}';App.goItem('${r.item.id}')">
+    <div class="formula-title">${esc(r.item.title)}</div>
+    <div class="formula-preview">${r.classId} класс · ${r.subjectName}</div></div>`).join('');
+  app.innerHTML = `<h2 style="font-size:26px;font-weight:800;margin-bottom:6px">Результаты: «${esc(q)}»</h2>
+    <p style="color:var(--text-muted);font-size:15px;margin-bottom:24px">Найдено: ${results.length}</p>
+    <div class="formula-list">${rows}</div>`;
+  requestAnimationFrame(()=>renderMath(app));
+}
+
+let st;
+document.getElementById('searchInput').addEventListener('input', e => {
+  clearTimeout(st); const q = e.target.value.trim();
+  if (!q) { App.home(); return; }
+  st = setTimeout(()=>doSearch(q), 350);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') App.closeDiscordModal(); });
+App.render();
+</script>
+</body>
+</html>
